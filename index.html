@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮汐 · 内部报价台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#182039;font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--blue:#414cec;--dim:#616b82;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;border:1px solid #dfe2ea;border-radius:9px;background:white;padding:9px 13px;min-width:0}button,select{cursor:pointer;transition:.18s}button:hover,select:hover{background:#edf0ff;color:#3641d6}button:active{transform:scale(.97)}:focus-visible{outline:3px solid #8397ff;outline-offset:2px}[hidden]{display:none!important}h1,h2,p{margin:0}small,.muted{color:var(--dim);font-size:13px}.row,header,nav,.brand,.tools,.tabs,.stats,.between{display:flex;align-items:center;gap:12px}.between,header,.tools{justify-content:space-between}.brand{font-size:20px;font-weight:750;letter-spacing:-.6px;gap:9px}.mark{display:flex;gap:3px;transform:skew(-19deg);margin:0 5px}.mark i{background:currentColor;height:23px;width:6px;border-radius:2px}.mark i:nth-child(2){transform:translateY(-5px)}.mark i:last-child{transform:translateY(-2px)}.mark{color:var(--blue)}
+.dark{background:#101836;color:white;position:relative;overflow:hidden;isolation:isolate}.dark .mark{color:#74f1df}.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.eyebrow{font:600 11px/1.6 ui-monospace,monospace;letter-spacing:2px;color:#86eee1}
+#gate{min-height:100svh;display:grid;place-items:center;padding:24px;background:#eef1f8}
+#login{display:grid;grid-template-columns:1.15fr 1fr;width:min(965px,100%);border-radius:24px;overflow:hidden;background:white;box-shadow:0 30px 85px #1527591a}
+.cover{padding:44px;min-height:520px}.cover h1{font-size:44px;letter-spacing:1px;margin:45px 0 3px}.cover .art{height:58%;top:42%}
+form{align-self:center;padding:13%}form h2{font-size:28px;margin-bottom:6px}label{display:block;margin:32px 0 7px;font-weight:600}
+form input,form button{padding:13px;width:100%}.primary,.tabs .on{background:var(--blue);color:white;border-color:transparent}.primary:hover{background:#313cc9;color:white}form button{margin-top:16px}#error{height:32px;color:#b53b40;padding-top:8px;font-size:13px}
+.wrap{width:min(1300px,93%);margin:auto}header{height:76px}nav{gap:5px}nav button,.tabs button,.ghost{border:0;background:transparent;color:var(--dim)}nav .on{color:var(--blue);background:#e7eaff;font-weight:650}.lock{display:flex;align-items:center;gap:7px;padding:7px 12px}.hero{border-radius:20px;padding:31px 36px;background:linear-gradient(110deg,#111936 30%,#202966)}.hero h1{font-size:32px;margin:4px 0 20px}.hero .art{width:69%;left:35%;mask-image:linear-gradient(90deg,transparent,#000 50%)}.stats{gap:0}.stats div{padding:0 28px;border-left:1px solid #ffffff38;display:flex;align-items:baseline;gap:9px;color:#cdd4ee}.stats div:first-child{padding-left:0;border:0}.stats b{font:600 29px Arial;color:white}.stats button{border:none;background:none;color:inherit;padding:0}.hero select{background:#151d45cf;color:white;border-color:#ffffff55;position:absolute;right:26px;top:26px}.tools{margin:24px 0 15px;flex-wrap:wrap}.tabs{background:#e8ebf2;border-radius:11px;padding:4px;gap:2px}.tabs button{padding:7px 16px}.filters{flex-wrap:wrap;gap:8px}input[type=search]{width:230px}
+.panel{background:white;border:1px solid #e3e6ef;border-radius:16px;overflow:hidden}.head,.line{display:grid;grid-template-columns:1.1fr 1.85fr .8fr .92fr 2fr 1fr 24px;align-items:center;gap:15px;padding:16px 22px}.head{padding-block:12px;background:#fafbfe;color:var(--dim);font-size:13px}.head button{text-align:left;padding:0;font-weight:inherit}.line{width:100%;border:0;border-radius:0;border-top:1px solid #eef0f6;text-align:left;line-height:1.5}.line:hover{background:#f6f8ff;color:inherit}.badge{font:700 11px Arial;letter-spacing:.6px;color:#3d4cc6;background:#edf0ff;display:inline-block;border-radius:5px;padding:5px 7px}.rh{color:#007663;background:#daf6ed}.station small{display:block;margin-top:4px}.price{font:650 21px Arial;color:#2939b5}.note{font-size:13px;color:#515d73}.priority{font-size:12px;color:#53617a}.hot{color:#ab4907}.arrow{font-size:21px;color:#818ca5}.empty{padding:65px 18px;text-align:center}.empty p{margin:9px 0 18px}.foot{padding:16px 2px 36px;flex-wrap:wrap}
+dialog{width:min(470px,94vw);border:none;border-radius:20px;padding:26px;color:inherit}dialog::backdrop{background:#12183566;backdrop-filter:blur(4px)}dialog h2{margin:15px 0}dl{display:grid;grid-template-columns:94px 1fr;gap:14px}dt{color:var(--dim)}dd{margin:0}dialog .primary{width:100%;margin-top:14px}#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#101836;color:white;padding:11px 18px;border-radius:12px}#toast:empty{display:none}textarea{width:100%;height:160px}.pop{animation:enter .35s ease-out}@keyframes enter{from{opacity:0;transform:translateY(5px)}}
+@media(max-width:1000px){.head,.line{gap:9px;padding-inline:13px;grid-template-columns:1fr 1.5fr .85fr .95fr 1.6fr 1fr 16px}.tools{gap:10px}.stats div{padding:0 14px}.filters{width:100%}input[type=search]{flex:1}}
+@media(max-width:780px){#login{display:block;max-width:460px}.cover{padding:25px;min-height:190px}.cover h1{font-size:28px;margin-top:22px}.cover .art{opacity:.82;mask-image:linear-gradient(90deg,#0001,#000 75%)}form{padding:28px}header{height:auto;flex-wrap:wrap;padding:17px 0}nav{order:3;width:100%}nav button{flex:1;padding:8px 2px}.hero{padding:20px;border-radius:15px}.hero h1{font-size:25px;margin:10px 0 17px}.hero select{top:15px;right:14px;font-size:12px;padding:6px}.hero .art{opacity:.46;mask-image:linear-gradient(140deg,transparent 28%,#000 62%,#0001 85%)}.stats{justify-content:space-between}.stats div{padding:0 0 0 10px;display:grid;gap:0;font-size:12px}.stats b{font-size:23px}.head,.arrow{display:none}.line{grid-template-columns:1fr auto;gap:6px 10px;padding:16px}.station small{display:inline;margin-left:8px}.price,.line .unknown{grid-area:2/2;text-align:right}.priority{grid-area:1/2;text-align:right}.note{grid-column:1/-1}.line .rate{grid-column:1/-1;font-size:12px;color:var(--dim)}.rate.none,.note.none{display:none}.filters>*{flex:1;padding:9px 6px;font-size:13px}input[type=search]{flex:1 0 100%;font-size:16px;padding:9px 12px}.tabs{width:100%}.tabs button{flex:1;padding-inline:5px}.tools{margin-top:15px}.foot{gap:4px}.mobile{display:block!important}#reset,#msort{font-size:12px;padding:6px 4px}#num{font-size:12px}.eyebrow{letter-spacing:1px;font-size:10px}.hero .eyebrow{max-width:45%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id="gate"><div id="login"><div class="cover dark"><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Tide</div><h1>内部报价台</h1><div class="eyebrow">RH / TOSTCO</div></div>
+<form><h2>解锁工作台</h2><p class="muted">使用团队统一密码查看报价与收货需求</p><label for="pw">访问密码</label><input id="pw" type="password" autocomplete="current-password" required placeholder="输入团队密码"><button class="primary">进入工作台　→</button><p id="error" role="alert"></p><small>本地演示版 · 只读</small></form></div></div>
+<main class="wrap" hidden><header><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Tide</div><nav><button>报价总览</button><button>历史报价</button><button>账号资料</button></nav><button class="lock" id="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>锁定</button></header>
+<div id="content"></div></main><dialog><div class="between"><span id="tag"></span><button id="close" aria-label="关闭">关闭 ×</button></div><div id="detail"></div></dialog><output id="toast"></output>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+function waves(el){
+let lines=''
+for(let i=0;i<66;i++){
+ const t=i/65
+ lines+='<path stroke="hsl('+(171+t*78)+' 92% 69%)" d="M-20 '+(230-t*145)+' C230 '+(350-t*540)+' 280 '+(-165+t*580)+' 515 '+(116+t*52)+' S790 '+(-105+t*570)+' 1050 '+(127-t*145)+'"/>'
+}
+el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" class="art" viewBox="0 0 1000 250" preserveAspectRatio="none" fill="none" stroke-width="1.2">'+lines+'</svg>')
+}
+waves($('.cover'))
+let data,page=0,day=0,platform='',sort=0,timer
+const dates=['2026.12.22','2026.12.18'],names=['报价总览','历史报价','账号资料']
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ const btn=$('form button');btn.disabled=true;btn.textContent='正在解锁…'
+ try{
+ const b=Uint8Array.from(atob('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'),c=>c.charCodeAt(0)),c=crypto.subtle
+ const key=await c.importKey('raw',new TextEncoder().encode($('#pw').value),'PBKDF2',false,['deriveKey'])
+ const k=await c.deriveKey({name:'PBKDF2',salt:b.slice(0,16),iterations:600000,hash:'SHA-256'},key,{name:'AES-GCM',length:256},false,['decrypt'])
+ data=JSON.parse(new TextDecoder().decode(await c.decrypt({name:'AES-GCM',iv:b.slice(16,28)},k,b.slice(28))))
+ }catch{ $('#error').textContent=window.crypto?.subtle?'密码错误或数据损坏，请重试':'请在安全环境中打开此页面';$('#pw').select();return }
+ finally{btn.disabled=false;btn.textContent='进入工作台　→'}
+ $('#pw').value='';$('#error').textContent='';$('#gate').hidden=true;$('main').hidden=false;openPage(0)
+}
+$('#lock').onclick=()=>{data=null;$('#content').replaceChildren();$('#detail').replaceChildren();$('#tag').replaceChildren();$('#toast').textContent='';$('main').hidden=true;$('#gate').hidden=false;$('#pw').focus()}
+all('nav button').forEach((b,i)=>b.onclick=()=>openPage(i,i===1?1:0))
+function openPage(i,d=0){
+ page=i;day=d;platform='';sort=0
+ all('nav button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})
+ const rows=data[d],count=p=>rows.filter(r=>r[0]===p).length,missing=rows.filter(r=>r[3]==='未注明').length
+ $('#content').innerHTML=`<section class="hero dark pop"><div class="eyebrow">TIDE / ${['OVERVIEW','ARCHIVE','ACCOUNTS'][i]}</div><h1>${i===0?'收货与供货需求':i===1?(d?'历史 · 对外收购价':'历史 · 原报价'):names[i]}</h1>
+ ${i===2?'':`<select id="date" aria-label="报价日期">${dates.map((s,j)=>'<option value="'+j+'" '+(j===d?'selected':'')+'>'+s+'</option>').join('')}</select><div class="stats">${[['需求总数',rows.length],['TOSTCO',count('TOSTCO')],['RH',count('RH')],['未报价',missing]].map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')}</div>`}</section>
+ ${i===2?'<div class="panel empty" style="margin-top:20px"><h2>暂无账号资料</h2><p class="muted">两份源文件均未提供台子网址、账号或密码。</p><button onclick="openPage(0)">返回报价总览</button></div>':`
+ <div class="tools"><div class="tabs">${['全部','TOSTCO','RH'].map((p,j)=>'<button '+(!j?'class="on"':'')+'>'+p+'</button>').join('')}</div>
+ <div class="row filters"><input type="search" id="q" placeholder="搜索模型、台号或条件" aria-label="搜索"><select id="station" aria-label="台号"></select>
+ <select id="prio" aria-label="优先级"><option value="">全部优先级</option>${[...new Set(rows.map(r=>r[6]))].map(p=>'<option value="'+esc(p)+'">'+(p==='—'?'未分级':esc(p))+'</option>').join('')}</select>
+ <select id="state" aria-label="报价状态"><option>全部报价</option><option>已报价</option><option>未报价</option></select></div></div>
+ <div class="between foot" style="padding:0 0 12px"><small id="num" aria-live="polite"></small><div class="row" style="gap:0"><button class="ghost mobile" style="display:none" id="msort">价格 ↕</button><button class="ghost" id="reset">重置筛选</button></div></div>
+ <div class="panel"><div class="head"><span>平台 / 台号</span><span>模型或品项</span><button class="ghost" id="sort">${day?"对外收购价":"原报价"} ↕</button><span>吞吐量</span><span>供货条件与用量</span><span>优先级</span><span></span></div><div id="list"></div></div>`}
+ <div class="between foot"><small>本地快照 · 只读 · 未连接 Google Sheets</small><small>${i===2?'':d?'来源为 12 月 18 日对外报价，另有 4# RH（VC）、6# ZKT（VT）价格待确认':'来源为 12 月 22 日需求表，原报价按表内数值展示'}</small></div>`
+ waves($('.hero'));if(i===2)return
+ $('#date').onchange=e=>openPage(1,+e.target.value)
+ $('#reset').onclick=()=>openPage(page,day)
+ $('#msort').onclick=()=>{$('#sort').click();$('#msort').textContent='价格 '+(sort===1?'↑':sort?'↓':'↕')};$('#sort').onclick=()=>{sort=sort===0?1:sort===1?-1:0;$('#sort').textContent=(day?'对外收购价 ':'原报价 ')+(sort===1?'↑':sort?'↓':'↕');render()}
+ all('.tabs button').forEach((b,j)=>b.onclick=()=>{platform=j?b.textContent:'';all('.tabs button').forEach(x=>x.classList.toggle('on',x===b));stations();render()})
+ stations();all('.filters>*').forEach(x=>x.oninput=render);render()
+}
+function stations(){
+ $('#station').innerHTML='<option value="">全部台号</option>'+[...new Set(data[day].filter(r=>!platform||platform===r[0]).map(r=>r[1]))].sort().map(s=>'<option>'+esc(s)+'</option>').join('')
+}
+function badge(p){return '<span class="badge '+(p==='RH'?'rh':'')+'">'+esc(p)+'</span>'}
+function render(){
+ const query=$('#q').value.trim().toLowerCase(),st=$('#station').value,pr=$('#prio').value,state=$('#state').selectedIndex
+ const rows=data[day].filter(r=>(!platform||platform===r[0])&&(!st||st===r[1])&&(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&query.split(/\s+/).every(q=>r.join(' ').toLowerCase().includes(q)))
+ if(sort)rows.sort((a,b)=>a[3]==='未注明'?Number(b[3]!=='未注明'):b[3]==='未注明'?-1:sort*(parseFloat(a[3])-parseFloat(b[3])))
+ $('#num').textContent=rows.length+' / '+data[day].length+' 条需求 · 点击查看详情'
+ $('#list').innerHTML=rows.map(r=>{
+ const [p,s,m,v,t,n,h]=r.map(esc)
+ return `<button class="line"><span class="station">${badge(p)}<small>${s==='未注明'?'台号未注明':s}</small></span><strong>${m}</strong>${v==='未注明'?'<small class="unknown">未报价</small>':'<span class="price">'+v+'</span>'}<span class="rate ${t==='—'?'none':''}">${t}</span><span class="note ${n==='—'?'none':''}">${n}</span><span class="priority ${h.startsWith('第 1')?'hot':''}">${h==='—'?'未分级':h}</span><span class="arrow">›</span></button>`
+ }).join('')||'<div class="empty"><h2>没有匹配的需求</h2><p class="muted">试试其他关键词或清除筛选条件</p><button onclick="openPage(page,day)">清除筛选</button></div>'
+ all('.line').forEach((b,j)=>b.onclick=()=>show(rows[j]))
+}
+$('#close').onclick=()=>$('dialog').close()
+function show(r){
+ const labels=['平台','台号','模型或品项',day?'对外收购价':'原报价','吞吐量','供货条件','优先级']
+ const match=data[1-day].find(x=>x.slice(0,3).every((s,i)=>s===r[i]))
+ $('#tag').innerHTML=badge(r[0])+'　'+dates[day]
+ $('#detail').innerHTML='<h2>'+esc(r[2])+'</h2><dl>'+[1,3,4,5,6].map(i=>'<dt>'+labels[i]+'</dt><dd>'+esc(r[i])+'</dd>').join('')+'</dl><hr style="border:0;border-top:1px solid #e2e6ee;margin:20px 0"><p class="muted">'+(match?dates[1-day]+' '+(day?'原报价':'对外收购价')+' '+esc(match[3])+'。两期报价口径不同，暂不计算涨跌。':'其他日期暂无平台、台号和品项均一致的记录。')+'</p><button id="copy" class="primary">复制内部明细</button><textarea hidden readonly aria-label="手动复制"></textarea>'
+ $('dialog').showModal()
+ $('#copy').onclick=async()=>{
+ const value=[dates[day],...r.map((s,i)=>labels[i]+'：'+s)].join('\n')
+ try{await navigator.clipboard.writeText(value);$('#copy').textContent='已复制 ✓'}catch{const a=$('textarea');a.hidden=false;a.value=value;a.select();$('#copy').textContent='请手动复制下方文字'}
+ }
+}
+</script></html>
