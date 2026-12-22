@@ -40,6 +40,10 @@ header{padding-block:10px;gap:8px}nav button{padding:5px}.sync{margin-bottom:8px
 .terms .rank{background:#f0f2fb;color:#4f5e91}.desk>p{padding:12px 17px 16px;border-top:1px solid #e9edf5}
 .rawprice{display:block;font-size:12px;margin-top:3px}.line .price{font-size:17px}
 @media(max-width:700px){.desk>.between{padding:10px 14px 4px}.desk .caption{padding:0 14px 9px}.desk .work,.desk .work:last-child,#cards:has(>:only-child) .desk .work{padding:11px 14px 13px}.work .price{font-size:20px}.work strong{font-size:14px}.line .price{max-width:145px}}
+.facet,.types,.identity{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.facet{margin:12px 0;justify-content:space-between;gap:10px}.types{flex:1}
+.types button,#region{padding:7px 12px;font-size:13px;color:#48546f;border-color:#dfe3ee}.types button[aria-pressed=true]{background:#18244b;color:#fff;border-color:#18244b}.types button:hover{border-color:#6576c0}
+.identity{margin-top:7px}.identity>span{font-size:12px;font-weight:550;line-height:1.5;background:#edf0ff;color:#3d4dc1;border-radius:5px;padding:2px 7px}.identity .area{background:#ddf5eb;color:#076457}.identity .unknownRegion{background:#f2f4f8;color:#626d82;font-weight:400}.channelTitle{grid-column:1/-1;margin:0;font-size:17px;display:flex;align-items:center;gap:12px}.channelTitle:after{content:"";height:1px;background:#dce2ee;flex:1}.channelTitle small{font-weight:400}.channelTitle+.desk{min-width:0}
+@media(max-width:780px){.types{flex:1 0 100%;gap:5px}.types button,#region{padding:6px 9px;font-size:12px}.facet{gap:6px;margin:9px 0}.facet #region{width:100%}.line strong{min-width:0}.line .identity{gap:3px}}
 </style>
 <div id="gate"><div id="login"><div class="cover dark"><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Tide</div><h1>内部报价台</h1><div class="eyebrow">RH / TOSTCO / ZKT</div></div>
 <form><h2>解锁工作台</h2><p class="muted">使用团队统一密码查看报价与收货需求</p><label for="pw">访问密码</label><input id="pw" type="password" autocomplete="current-password" required placeholder="输入团队密码"><button class="primary">进入工作台　→</button><p id="error" role="alert"></p><small>Google Sheets · 只读</small></form></div></div>
@@ -86,6 +90,7 @@ function openPage(i,d=0){
  <div class="row filters"><input type="search" id="q" placeholder="搜索模型、台号或条件" aria-label="搜索"><select id="station" aria-label="台号"></select>
  <select id="prio" aria-label="优先级"><option value="">${kinds[d]==='usd'?'全部用量保障':'全部优先级'}</option>${[...new Set(rows.map(r=>r[6]))].map(p=>'<option value="'+esc(p)+'">'+(p==='—'?(kinds[day]==='usd'?'未注明':'未分级'):esc(p))+'</option>').join('')}</select>
  <select id="state" aria-label="报价状态"><option>全部报价</option><option>已报价</option><option>未报价</option></select></div></div>
+ ${facetBar(rows)}
  <div class="between foot" style="padding:0 0 12px"><small id="num" aria-live="polite"></small><div class="row" style="gap:0"><button class="ghost mobile" style="display:none" id="msort">价格 ↕</button><button class="ghost" id="reset">重置筛选</button></div></div>
  <div class="panel"><div class="head"><span>平台 / 台号</span><span>模型或品项</span><button class="ghost" id="sort">${kinds[day]==='archive'?"对外收购价":"报价"} ↕</button><span>${kinds[d]==='usd'?'日需求':'吞吐量'}</span><span>供货条件与用量</span><span>${kinds[d]==='usd'?'用量保障':'优先级'}</span><span></span></div><div id="list"></div></div>`}
  <div class="between foot"><small>${kinds[d]==='archive'?'HTML 存档':'Google Sheets'} · 只读</small><small>${i===2?'':kinds[d]==='usd'?'报价按原文展示，单位未注明。日需求以美元计。':kinds[d]==='archive'?'来源为 12 月 18 日对外报价，另有 4# RH（VC）、6# ZKT（VT）价格待确认':'按表格格式显示，百分比报价可排序'}</small></div>`
@@ -95,7 +100,7 @@ function openPage(i,d=0){
  $('#reset').onclick=()=>openPage(page,day)
  $('#msort').onclick=()=>{$('#sort').click();$('#msort').textContent='价格 '+(sort===1?'↑':sort?'↓':'↕')};$('#sort').onclick=()=>{sort=sort===0?1:sort===1?-1:0;$('#sort').textContent=(kinds[day]==='archive'?'对外收购价 ':'报价 ')+(sort===1?'↑':sort?'↓':'↕');render()}
  all('.tabs button').forEach((b,j)=>b.onclick=()=>{platform=j?b.textContent:'';all('.tabs button').forEach(x=>x.classList.toggle('on',x===b));stations();render()})
- stations();all('.filters>*').forEach(x=>x.oninput=render);render()
+ bindFacets(render);stations();all('.filters>*').forEach(x=>x.oninput=render);render()
 }
 function stations(){
  $('#station').innerHTML='<option value="">全部台号</option>'+[...new Set(data[day].filter(r=>!platform||platform===r[0]).map(r=>r[1]))].sort().map(s=>'<option>'+esc(s)+'</option>').join('')
@@ -103,25 +108,25 @@ function stations(){
 function badge(p){return '<span class="badge '+(p==='RH'?'rh':p==='ZKT'?'zk':'')+'">'+esc(p)+'</span>'}
 function render(){
  const query=$('#q').value.trim().toLowerCase(),st=$('#station').value,pr=$('#prio').value,state=$('#state').selectedIndex
- const rows=data[day].filter(r=>(!platform||platform===r[0])&&(!st||st===r[1])&&(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&query.split(/\s+/).every(q=>(r.join(' ')+' '+(originals.get(r)||'')).toLowerCase().includes(q)))
+ const rows=data[day].filter(r=>inFacet(r)&&(!platform||platform===r[0])&&(!st||st===r[1])&&(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&query.split(/\s+/).every(q=>(searchable(r)).toLowerCase().includes(q)))
  if(sort)rows.sort((a,b)=>priceOrder(a,sort)-priceOrder(b,sort))
  $('#num').textContent=rows.length+' / '+data[day].length+' 条需求 · 点击查看详情'
  $('#list').innerHTML=rows.map(r=>{
  const [p,s,m,v,t,n,h]=r.map(esc)
- return `<button class="line"><span class="station">${badge(p)}<small>${s==='未注明'?'台号未注明':s}</small></span><strong>${m}</strong>${v==='未注明'?'<small class="unknown">未报价</small>':'<span class="price">'+v+'</span>'}<span class="rate ${t==='—'?'none':''}">${t}</span><span class="note ${n==='—'?'none':''}">${n}</span><span class="priority ${h.startsWith('第 1')?'hot':''}">${h==='—'?(kinds[day]==='usd'?'未注明':'未分级'):h}</span><span class="arrow">›</span></button>`
+ return `<button class="line"><span class="station">${badge(p)}<small>${s==='未注明'?'台号未注明':s}</small></span><strong>${m}${tags(r)}</strong>${v==='未注明'?'<small class="unknown">未报价</small>':'<span class="price">'+v+'</span>'}<span class="rate ${t==='—'?'none':''}">${t}</span><span class="note ${n==='—'?'none':''}">${n}</span><span class="priority ${h.startsWith('第 1')?'hot':''}">${h==='—'?(kinds[day]==='usd'?'未注明':'未分级'):h}</span><span class="arrow">›</span></button>`
  }).join('')||'<div class="empty"><h2>没有匹配的需求</h2><p class="muted">试试其他关键词或清除筛选条件</p><button onclick="openPage(page,day)">清除筛选</button></div>'
  all('.line').forEach((b,j)=>b.onclick=()=>show(rows[j]))
 }
 $('#close').onclick=()=>$('dialog').close()
 function show(r,day=data.findIndex(arr=>arr.includes(r))){
  const labels=['平台','台号','模型或品项',kinds[day]==='archive'?'对外收购价':kinds[day]==='usd'&&!isPct(r[3])?'报价（单位未注明）':'报价',kinds[day]==='usd'?'日需求':'吞吐量','供货条件',kinds[day]==='usd'?'用量保障':'优先级']
- const other=data.findIndex((arr,i)=>i!==day&&arr.some(x=>x.slice(0,3).every((s,j)=>s===r[j])))
- const match=other>=0&&data[other].find(x=>x.slice(0,3).every((s,i)=>s===r[i]))
+ const other=data.findIndex((arr,i)=>i!==day&&arr.some(x=>region(x)===region(r)&&x.slice(0,3).every((s,j)=>s===r[j])))
+ const match=other>=0&&data[other].find(x=>region(x)===region(r)&&x.slice(0,3).every((s,i)=>s===r[i]))
  $('#tag').innerHTML=badge(r[0])+'　'+dates[day]
- $('#detail').innerHTML='<h2>'+esc(r[2])+'</h2><dl>'+[1,3,4,5,6].map(i=>'<dt>'+labels[i]+'</dt><dd>'+esc(r[i])+(i===3&&originals.has(r)&&originals.get(r)!==r[3]?'<small class="rawprice">表格原值 '+esc(originals.get(r))+'</small>':'')+'</dd>').join('')+'</dl><hr style="border:0;border-top:1px solid #e2e6ee;margin:20px 0"><p class="muted">'+(match?esc(dates[other])+' '+(kinds[other]==='archive'?'对外收购价':'报价')+' '+esc(match[3])+'。请核对两期报价口径。':'其他日期暂无平台、台号和品项均一致的记录。')+'</p><button id="copy" class="primary">复制内部明细</button><textarea hidden readonly aria-label="手动复制"></textarea>'
+ $('#detail').innerHTML='<h2>'+esc(r[2])+'</h2><dl><dt>渠道</dt><dd>'+esc(channel(r))+'</dd><dt>地区</dt><dd>'+esc(region(r))+'</dd>'+[1,3,4,5,6].map(i=>'<dt>'+labels[i]+'</dt><dd>'+esc(r[i])+(i===3&&originals.has(r)&&originals.get(r)!==r[3]?'<small class="rawprice">表格原值 '+esc(originals.get(r))+'</small>':'')+'</dd>').join('')+'</dl><hr style="border:0;border-top:1px solid #e2e6ee;margin:20px 0"><p class="muted">'+(match?esc(dates[other])+' '+(kinds[other]==='archive'?'对外收购价':'报价')+' '+esc(match[3])+'。请核对两期报价口径。':'其他日期暂无平台、台号、品项和地区均一致的记录。')+'</p><button id="copy" class="primary">复制内部明细</button><textarea hidden readonly aria-label="手动复制"></textarea>'
  $('dialog').showModal()
  $('#copy').onclick=async()=>{
- const value=[dates[day],...r.map((s,i)=>labels[i]+'：'+s)].join('\n')
+ const value=[dates[day],'渠道：'+channel(r),'地区：'+region(r),...r.map((s,i)=>labels[i]+'：'+s)].join('\n')
  try{await navigator.clipboard.writeText(value);$('#copy').textContent='已复制 ✓'}catch{const a=$('textarea');a.hidden=false;a.value=value;a.select();$('#copy').textContent='请手动复制下方文字'}
  }
 }
@@ -166,7 +171,7 @@ async function decodeBook(buffer){
    const v={}
    for(const cell of allTags(row,'c')){
     const k=cell.getAttribute('r').replace(/\d/g,''),type=cell.getAttribute('t')
-    if(!/^[B-H]$/.test(k)||type==='e')continue
+    if(!/^[B-I]$/.test(k)||type==='e')continue
     if(k==='E')v.ratio=(!type||type==='n')&&ratioStyles[+cell.getAttribute('s')]
     const raw=allTags(cell,'v')[0]?.textContent
     v[k]=type==='s'?strings[raw]:type==='inlineStr'?cell.textContent:raw
@@ -181,7 +186,7 @@ async function decodeBook(buffer){
    continue
   }
   const usd=rows[start].F?.includes('日需求'),date=[d[1]||'2026',d[2].padStart(2,'0'),d[3].padStart(2,'0')].join('.')
-  const lines=body.filter(r=>r.B&&r.D&&!/总需求|合计|小计/.test(r.B)).map(r=>{const line=[r.B.trim(),r.C?.trim()||'未注明',r.D.trim(),val(r.E)?r.E:'未注明',usd&&r.F&&Number.isFinite(+r.F)?'$'+Number(r.F).toLocaleString('en-US')+' / 日':r.F||'—',r.G||'—',r.H||'—'];if(r.ratio)ratioRows.add(line);return line})
+  const lines=body.filter(r=>r.B&&r.D&&!/总需求|合计|小计/.test(r.B)).map(r=>{const line=[r.B.trim(),r.C?.trim()||'未注明',r.D.trim(),val(r.E)?r.E:'未注明',usd&&r.F&&Number.isFinite(+r.F)?'$'+Number(r.F).toLocaleString('en-US')+' / 日':r.F||'—',r.G||'—',r.H||'—'];if(r.ratio)ratioRows.add(line);if(/^(地区|区域|Region)$/i.test(rows[start].I?.trim())&&val(r.I?.trim()))regions.set(line,r.I.trim());return line})
   if(lines.length)entries.push({date,lines,kind:usd?'usd':'raw'})
  }
  if(!entries.length)throw Error('empty')
@@ -223,14 +228,15 @@ async function refresh(){
   if(!res.ok)throw Error('access')
   const {entries,ac}=await decodeBook(await res.arrayBuffer())
   if(token!==version)return
-  const stamp=dates[day],filters=['#q','#station','#prio','#state'].map(k=>$(k)?.value),prev=platform,prevSort=sort,scroll=scrollY
+  const stamp=dates[day],filters=['#q','#station','#prio','#state','#channel','#region'].map(k=>$(k)?.value),prev=platform,prevSort=sort,scroll=scrollY
   install(entries,ac);issue=false;synced=new Date().toLocaleTimeString('zh-CN',{hour12:false})
   $('dialog').close();$('#detail').replaceChildren()
   openPage(page,page===1?Math.max(0,dates.indexOf(stamp)):0)
   if(page!==2){
    if(prev)all('.tabs button').find(b=>b.textContent===prev)?.click()
-   ;['#q','#station','#prio','#state'].forEach((k,i)=>{if(filters[i]){$(k).value=filters[i];if($(k).selectedIndex===-1)$(k).selectedIndex=0}})
-   if(page===0)$('#station').oninput()
+   ;['#q','#station','#prio','#state','#channel','#region'].forEach((k,i)=>{if(filters[i]){$(k).value=filters[i];if($(k).selectedIndex===-1)$(k).selectedIndex=0}})
+   if(!all('[data-type]').some(b=>b.dataset.type===$('#channel').value))$('#channel').value=''
+   $('#channel').oninput()
    if(prevSort)$('#msort').click()
    if(prevSort===-1)$('#msort').click()
    if(page===0)$('#station').oninput();else render()
@@ -270,6 +276,43 @@ function stationCards(){
  }
  return [...cards.values()]
 }
+const regions=new WeakMap()
+const groups=['OpenAI','AWS','AZ','Claude 官 K','VT','Claude / A 社','OR','MiniMax','其他']
+function channel(r){
+ const m=r[2].replace(/\s/g,'').toUpperCase()
+ if(/^(AZ|AZURE|微软)/.test(m))return 'AZ'
+ if(/^AWS/.test(m))return 'AWS'
+ if(/^(ORCLAUDE|OPENROUTER)/.test(m))return 'OR'
+ if(/VT|VERTEX/.test(m))return 'VT'
+ if(/OAI|OPENAI/.test(m))return 'OpenAI'
+ if(/CLAUDE|A社|ANTHROPIC/.test(m))return /官(?:方)?K|官方API/.test(m)?'Claude 官 K':'Claude / A 社'
+ if(/MINIMAX/.test(m))return 'MiniMax'
+ return '其他'
+}
+function region(r){
+ if(regions.has(r))return regions.get(r)
+ const txt=r[2]+' '+r[5]
+ const hits=txt.match(/美[东西][一二三四1234]?|美国(?:东部|西部)?\s*[12]?|东南亚|新加坡|日本|东京|韩国|首尔|香港|台湾|欧洲|英国|法国|德国|加拿大|澳洲|澳大利亚|印度|北美|全球|中国大陆|海外|(?:us|eu|ap|ca|me|sa|af)-[a-z]+-\d|(?:east|west)us[123]?/gi)
+ return hits?[...new Set(hits.map(s=>s.trim()))].join(' / '):'地区未注明'
+}
+function tags(r){
+ const area=region(r)
+ return '<span class="identity"><span>'+esc(channel(r))+'</span><span class="'+(area==='地区未注明'?'unknownRegion':'area')+'">'+esc(area)+'</span></span>'
+}
+function facetBar(rows){
+ const options=[...new Set(rows.map(region))].sort((a,b)=>Number(a==='地区未注明')-Number(b==='地区未注明'))
+ return `<div class="facet"><div class="types" aria-label="按渠道筛选">${['全部渠道',...groups.filter(g=>(page===0&&g==='Claude 官 K')||rows.some(r=>channel(r)===g))].map((g,i)=>'<button aria-pressed="'+(!i)+'" data-type="'+(i?g:'')+'">'+g+'</button>').join('')}</div><input id="channel" type="hidden"><select id="region" aria-label="地区"><option value="">全部地区</option>${options.map(s=>'<option>'+esc(s)+'</option>').join('')}</select></div>`
+}
+function bindFacets(update){
+ const input=$('#channel')
+ const change=()=>{all('[data-type]').forEach(b=>b.setAttribute('aria-pressed',input.value===b.dataset.type));update()}
+ all('[data-type]').forEach(b=>b.onclick=()=>{input.value=input.value===b.dataset.type?'':b.dataset.type;change()})
+ input.oninput=change;$('#region').oninput=update
+}
+function inFacet(r){
+ return (!$('#channel').value||channel(r)===$('#channel').value)&&(!$('#region').value||region(r)===$('#region').value)
+}
+function searchable(r){return [channel(r),region(r),...r,originals.get(r)||''].join(' ')}
 function overview(){
  const list=stationCards().sort((a,b)=>Number(!val(a.s))-Number(!val(b.s))||a.s.localeCompare(b.s,'zh',{numeric:true}))
  const platforms=[...new Set(list.map(c=>c.p))].sort((a,b)=>a==='TOSTCO'?-1:b==='TOSTCO'?1:a.localeCompare(b))
@@ -277,6 +320,7 @@ function overview(){
  $('#content').innerHTML=`<section class="hero dark pop"><div class="eyebrow">TIDE / OVERVIEW</div><h1>报价总览</h1><div class="stats">${[['平台',platforms.length],['台子',list.filter(c=>val(c.s)).length],['需求',current.length],['未报价',current.filter(r=>r[3]==='未注明').length]].map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')}</div></section>
  <div class="tools unified"><div class="tabs">${['全部',...platforms].map(p=>'<button>'+esc(p)+'</button>').join('')}</div>
  <div class="row filters"><input type="search" id="q" aria-label="搜索" placeholder="搜索模型或台号"><select id="prio" aria-label="优先级与用量"><option value="">优先级与用量</option>${priority.map(s=>'<option>'+esc(s)+'</option>').join('')}<option value="—">未分级</option></select><select id="state" aria-label="报价状态"><option>全部报价</option><option>已报价</option><option>未报价</option></select></div></div>
+ ${facetBar(list.flatMap(c=>c.rows))}
  <div id="rails" aria-label="切换台号"></div><input hidden id="station">
  <div class="between summary"><small id="num" aria-live="polite"></small><div class="row"><button id="msort" class="ghost">价格 ↕</button><button id="reset" class="ghost">重置筛选</button></div></div>
  <div id="cards"></div><div class="foot"><small>仅对百分比报价排序 · 各平台分别显示最新一期需求 · 点击品项可复制明细 · 每 10 分钟同步</small></div>`
@@ -294,8 +338,8 @@ function overview(){
   const visible=[]
   for(const c of list){
    if(platform&&platform!==c.p||st&&st!==key(c))continue
-   const lines=c.rows.filter(r=>(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&matches(label(c)+' '+r.join(' ')+' '+(originals.get(r)||'')))
-   if(!lines.length&&(pr||state||!matches(c.p+' '+label(c))))continue
+   const lines=c.rows.filter(r=>inFacet(r)&&(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&matches(label(c)+' '+searchable(r)))
+   if(!lines.length&&($('#channel').value||$('#region').value||pr||state||!matches(c.p+' '+label(c))))continue
    visible.push({c,lines})
   }
   const order=r=>priceOrder(r,sort)
@@ -306,13 +350,20 @@ function overview(){
   const jobs=[]
   $('#msort').disabled=!visible.some(v=>v.lines.some(r=>isPct(r[3])))
   $('#num').textContent=visible.filter(v=>val(v.c.s)).length+' 个台子 · '+visible.reduce((n,v)=>n+(v.c.archive?0:v.lines.length),0)+' 条需求'
-  $('#cards').innerHTML=visible.map(({c,lines})=>{
+  const grouped=!st&&!sort&&!$('#channel').value
+  const sections=grouped?[...groups,'用途待确认'].map(g=>[g,visible.map(({c,lines})=>({c,lines:lines.filter(r=>channel(r)===g),empty:!lines.length})).filter(v=>g==='用途待确认'?v.empty:v.lines.length)]):[['',visible]]
+  $('#cards').innerHTML=sections.filter(([,items])=>items.length).map(([g,items])=>(g?'<h2 class="channelTitle">'+esc(g)+'</h2>':'')+items.map(({c,lines})=>{
    const untyped=lines.some(r=>val(r[3])&&!isPct(r[3])&&daily.some(d=>d.kind==='usd'&&d.lines.includes(r)))
    const date=c.archive?'2026.12.18':daily.find(g=>g.lines.some(r=>r[0]===c.p))?.date
    return `<article class="panel desk"><div class="between"><div class="row">${badge(c.p)}<h2>${val(c.s)?esc(c.s):'待分配台号'}</h2></div>${c.fields.length?'<button class="access" data-account="'+list.indexOf(c)+'">登录资料</button>':'<small>未关联账号</small>'}</div>
    <div class="caption">${c.archive?'历史用途 · 当前待确认':!val(c.s)?'未指定台号':lines.length?'适合跑':'用途待确认'}${untyped?'<span>报价单位未注明</span>':''}<small>${esc(date||'')}</small></div>
-   ${lines.map(r=>`<button class="work" data-job="${jobs.push(r)-1}"><span class="between"><strong>${esc(r[2])}</strong><span class="${val(r[3])?(r[3].length>8?'price multi':'price'):'muted'}">${c.archive?'历史 ':''}${val(r[3])?esc(r[3]):'未报价'}</span></span><span class="terms">${val(r[5])?'<span>'+esc(r[5])+'</span>':''}${val(r[4])?'<em>'+(r[4].startsWith('$')?'日需求 ':'')+esc(r[4])+'</em>':''}${val(r[6])?'<em class="rank">'+esc(r[6])+'</em>':''}</span></button>`).join('')||'<p class="muted">最新表格未指定该台的模型或用途</p>'}</article>`
-  }).join('')||'<div class="panel empty">未找到匹配的台子或需求</div>'
+   ${lines.map(r=>`<button class="work" data-job="${jobs.push(r)-1}"><span class="between"><strong>${esc(r[2])}</strong><span class="${val(r[3])?(r[3].length>8?'price multi':'price'):'muted'}">${c.archive?'历史 ':''}${val(r[3])?esc(r[3]):'未报价'}</span></span>${tags(r)}<span class="terms">${val(r[5])?'<span>'+esc(r[5])+'</span>':''}${val(r[4])?'<em>'+(r[4].startsWith('$')?'日需求 ':'')+esc(r[4])+'</em>':''}${val(r[6])?'<em class="rank">'+esc(r[6])+'</em>':''}</span></button>`).join('')||'<p class="muted">最新表格未指定该台的模型或用途</p>'}</article>`
+  }).join('')).join('')||'<div class="panel empty">未找到匹配的台子或需求</div>'
+  if(!visible.length&&$('#channel').value==='Claude 官 K'&&!current.some(r=>channel(r)==='Claude 官 K')){
+   const index=data.findIndex(rows=>rows.some(r=>channel(r)==='Claude 官 K'))
+   $('#cards').innerHTML='<div class="panel empty"><h2>暂无明确标注的 Claude 官 K 报价</h2><p class="muted">未注明官方来源的 A 社 Key 归入 Claude / A 社。</p>'+(index>=0?'<button id="oldKey">查看历史官 K 报价</button>':'')+'</div>'
+   if(index>=0)$('#oldKey').onclick=()=>{openPage(1,index);$('[data-type="Claude 官 K"]').click()}
+  }
   fitCards.disconnect()
   all('#cards > *').forEach(el=>fitCards.observe(el))
   all('[data-job]').forEach(b=>b.onclick=()=>{const r=jobs[b.dataset.job];show(r,data.findIndex(arr=>arr.includes(r)))})
@@ -323,7 +374,7 @@ function overview(){
  $('#reset').onclick=()=>openPage(0)
  all('.filters>*').forEach(x=>x.oninput=draw)
  $('#station').oninput=draw
- rails();draw()
+ bindFacets(draw);rails();draw()
 }
 function accountDialog(c){
  $('#tag').textContent=c.p+' · '+c.s
