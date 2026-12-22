@@ -23,8 +23,25 @@ dialog{width:min(470px,94vw);border:none;border-radius:20px;padding:26px;color:i
 .hero:has(+.unified){padding:20px 30px}.hero:has(+.unified) h1{font-size:27px;margin-bottom:10px}.unified{margin-top:16px}.summary{margin:5px 0}.rail button{background:#ffffff80}
 @media(max-width:700px){
 header{padding-block:10px;gap:8px}nav button{padding:5px}.sync{margin-bottom:8px}.hero:has(+.unified){padding:12px 16px}.hero:has(+.unified) :is(h1,.eyebrow){display:none}.hero:has(+.unified) .stats div{display:grid;gap:0}.unified{margin:10px 0 8px;gap:7px}.unified .filters{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px}.unified .filters>*{width:100%;font-size:12px;padding:8px 3px}.unified input[type=search]{font-size:16px;padding:6px}.unified input::placeholder{font-size:12px}.rail{grid-template-columns:59px 1fr;padding:4px 0}.rail>div{gap:4px}.rail button{padding:7px 6px;font-size:12px}.desk .caption{margin:8px 0 2px}.work{padding:9px 0}.summary{margin:2px 0}.desk{padding:12px 14px}}
+#cards{grid-auto-rows:2px;row-gap:0;align-items:start}
+#cards>.desk{padding:0;border-radius:15px;box-shadow:0 2px 5px #17295205}
+.desk>.between{padding:14px 17px 5px;min-height:50px}
+.desk>.between>.row{gap:9px}.desk h2{font-size:17px}.desk .access{padding:6px 10px;font-weight:550}.badge.zk{color:#7c49a5;background:#f5ebff}
+.desk .caption{margin:0;padding:1px 17px 11px;color:#68748d;font-size:12px}
+.desk .caption small{font-variant-numeric:tabular-nums;color:#69758b}
+.desk .work,.desk .work:last-child,#cards:has(>:only-child) .desk .work{padding:13px 17px 15px;border-color:#e9edf5}
+.desk .work:hover{background:#f6f8ff}.desk .work:focus-visible{outline-offset:-3px}
+.desk .work>.between{align-items:center;flex-wrap:wrap;gap:5px 10px}
+.work strong{font-size:15px;letter-spacing:-.15px}.work .price,.line .price{font:700 22px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.6px;color:#343fd3}
+.work .price.multi{font-size:17px;letter-spacing:-.3px}
+.work .between>span{margin-left:auto}.work .muted{background:#f1f3f7;border-radius:6px;font-size:12px;padding:3px 8px}
+.terms{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;color:#53617a;font-size:13px;line-height:1.55}
+.terms:not(:empty){margin-top:7px}.terms em{font-style:normal;font-size:12px;color:#39546b;background:#eef5fa;border-radius:5px;padding:2px 6px}
+.terms .rank{background:#f0f2fb;color:#4f5e91}.desk>p{padding:12px 17px 16px;border-top:1px solid #e9edf5}
+.rawprice{display:block;font-size:12px;margin-top:3px}.line .price{font-size:17px}
+@media(max-width:700px){.desk>.between{padding:10px 14px 4px}.desk .caption{padding:0 14px 9px}.desk .work,.desk .work:last-child,#cards:has(>:only-child) .desk .work{padding:11px 14px 13px}.work .price{font-size:20px}.work strong{font-size:14px}.line .price{max-width:145px}}
 </style>
-<div id="gate"><div id="login"><div class="cover dark"><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Tide</div><h1>内部报价台</h1><div class="eyebrow">RH / TOSTCO</div></div>
+<div id="gate"><div id="login"><div class="cover dark"><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Tide</div><h1>内部报价台</h1><div class="eyebrow">RH / TOSTCO / ZKT</div></div>
 <form><h2>解锁工作台</h2><p class="muted">使用团队统一密码查看报价与收货需求</p><label for="pw">访问密码</label><input id="pw" type="password" autocomplete="current-password" required placeholder="输入团队密码"><button class="primary">进入工作台　→</button><p id="error" role="alert"></p><small>Google Sheets · 只读</small></form></div></div>
 <main class="wrap" hidden><header><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Tide</div><nav><button>报价总览</button><button>历史报价</button></nav><button class="lock" id="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>锁定</button></header>
 <div class="between sync"><small id="syncState" role="status"></small><button id="syncBtn">刷新数据</button></div><div id="content"></div></main><dialog><div class="between"><span id="tag"></span><button id="close" aria-label="关闭">关闭 ×</button></div><div id="detail"></div></dialog><output id="toast"></output>
@@ -57,11 +74,12 @@ $('form').onsubmit=async e=>{
 $('#lock').onclick=()=>{stop();data=null;$('#content').replaceChildren();$('#detail').replaceChildren();$('#tag').replaceChildren();$('#toast').textContent='';$('main').hidden=true;$('#gate').hidden=false;$('#pw').focus()}
 all('nav button').forEach((b,i)=>b.onclick=()=>openPage(i,0))
 function openPage(i,d=0){
+ fitCards.disconnect()
  page=i;day=d;platform='';sort=0
  all('nav button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',i===j)})
  if(i===0)return overview()
  const rows=data[d],count=p=>rows.filter(r=>r[0]===p).length,missing=rows.filter(r=>r[3]==='未注明').length
- $('#content').innerHTML=`<section class="hero dark pop"><div class="eyebrow">TIDE / ${['OVERVIEW','ARCHIVE','ACCOUNTS'][i]}</div><h1>${i===0?'收货与供货需求':i===1?(kinds[d]==='usd'?'每日需求':kinds[d]==='archive'?'历史 · 对外收购价':'历史 · 原报价'):names[i]}</h1>
+ $('#content').innerHTML=`<section class="hero dark pop"><div class="eyebrow">TIDE / ${['OVERVIEW','ARCHIVE','ACCOUNTS'][i]}</div><h1>${i===0?'收货与供货需求':i===1?(kinds[d]==='usd'?'每日需求':kinds[d]==='archive'?'历史 · 对外收购价':'历史 · 报价'):names[i]}</h1>
  ${i===2?'':`<select id="date" aria-label="报价日期">${dates.map((s,j)=>'<option value="'+j+'" '+(j===d?'selected':'')+'>'+esc(s)+'</option>').join('')}</select><div class="stats">${(kinds[d]==='usd'?[['需求总数',rows.length],['美元 / 日',rows.reduce((t,r)=>t+(Number(r[4].replace(/[^0-9.]/g,''))||0),0).toLocaleString('en-US')]]:[['需求总数',rows.length],['TOSTCO',count('TOSTCO')],['RH',count('RH')],['未报价',missing]]).map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')}</div>`}</section>
  ${i===2?'<div id="cards"></div>':`
  <div class="tools"><div class="tabs">${['全部',...new Set(rows.map(r=>r[0]).sort().reverse())].map((p,j)=>'<button '+(!j?'class="on"':'')+'>'+esc(p)+'</button>').join('')}</div>
@@ -69,22 +87,22 @@ function openPage(i,d=0){
  <select id="prio" aria-label="优先级"><option value="">${kinds[d]==='usd'?'全部用量保障':'全部优先级'}</option>${[...new Set(rows.map(r=>r[6]))].map(p=>'<option value="'+esc(p)+'">'+(p==='—'?(kinds[day]==='usd'?'未注明':'未分级'):esc(p))+'</option>').join('')}</select>
  <select id="state" aria-label="报价状态"><option>全部报价</option><option>已报价</option><option>未报价</option></select></div></div>
  <div class="between foot" style="padding:0 0 12px"><small id="num" aria-live="polite"></small><div class="row" style="gap:0"><button class="ghost mobile" style="display:none" id="msort">价格 ↕</button><button class="ghost" id="reset">重置筛选</button></div></div>
- <div class="panel"><div class="head"><span>平台 / 台号</span><span>模型或品项</span><button class="ghost" id="sort">${kinds[day]==='archive'?"对外收购价":"原报价"} ↕</button><span>${kinds[d]==='usd'?'日需求':'吞吐量'}</span><span>供货条件与用量</span><span>${kinds[d]==='usd'?'用量保障':'优先级'}</span><span></span></div><div id="list"></div></div>`}
- <div class="between foot"><small>${kinds[d]==='archive'?'HTML 存档':'Google Sheets'} · 只读</small><small>${i===2?'':kinds[d]==='usd'?'原报价单位未注明，排序按首个数值。日需求以美元计。':kinds[d]==='archive'?'来源为 12 月 18 日对外报价，另有 4# RH（VC）、6# ZKT（VT）价格待确认':'原报价按表内数值展示'}</small></div>`
+ <div class="panel"><div class="head"><span>平台 / 台号</span><span>模型或品项</span><button class="ghost" id="sort">${kinds[day]==='archive'?"对外收购价":"报价"} ↕</button><span>${kinds[d]==='usd'?'日需求':'吞吐量'}</span><span>供货条件与用量</span><span>${kinds[d]==='usd'?'用量保障':'优先级'}</span><span></span></div><div id="list"></div></div>`}
+ <div class="between foot"><small>${kinds[d]==='archive'?'HTML 存档':'Google Sheets'} · 只读</small><small>${i===2?'':kinds[d]==='usd'?'按百分比换算，排序按首个数值。日需求以美元计。':kinds[d]==='archive'?'来源为 12 月 18 日对外报价，另有 4# RH（VC）、6# ZKT（VT）价格待确认':'数值报价按百分比显示，详情保留表格原值'}</small></div>`
  waves($('.hero'));
  $('#date').onchange=e=>openPage(1,+e.target.value)
  $('#reset').onclick=()=>openPage(page,day)
- $('#msort').onclick=()=>{$('#sort').click();$('#msort').textContent='价格 '+(sort===1?'↑':sort?'↓':'↕')};$('#sort').onclick=()=>{sort=sort===0?1:sort===1?-1:0;$('#sort').textContent=(kinds[day]==='archive'?'对外收购价 ':'原报价 ')+(sort===1?'↑':sort?'↓':'↕');render()}
+ $('#msort').onclick=()=>{$('#sort').click();$('#msort').textContent='价格 '+(sort===1?'↑':sort?'↓':'↕')};$('#sort').onclick=()=>{sort=sort===0?1:sort===1?-1:0;$('#sort').textContent=(kinds[day]==='archive'?'对外收购价 ':'报价 ')+(sort===1?'↑':sort?'↓':'↕');render()}
  all('.tabs button').forEach((b,j)=>b.onclick=()=>{platform=j?b.textContent:'';all('.tabs button').forEach(x=>x.classList.toggle('on',x===b));stations();render()})
  stations();all('.filters>*').forEach(x=>x.oninput=render);render()
 }
 function stations(){
  $('#station').innerHTML='<option value="">全部台号</option>'+[...new Set(data[day].filter(r=>!platform||platform===r[0]).map(r=>r[1]))].sort().map(s=>'<option>'+esc(s)+'</option>').join('')
 }
-function badge(p){return '<span class="badge '+(p==='RH'?'rh':'')+'">'+esc(p)+'</span>'}
+function badge(p){return '<span class="badge '+(p==='RH'?'rh':p==='ZKT'?'zk':'')+'">'+esc(p)+'</span>'}
 function render(){
  const query=$('#q').value.trim().toLowerCase(),st=$('#station').value,pr=$('#prio').value,state=$('#state').selectedIndex
- const rows=data[day].filter(r=>(!platform||platform===r[0])&&(!st||st===r[1])&&(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&query.split(/\s+/).every(q=>r.join(' ').toLowerCase().includes(q)))
+ const rows=data[day].filter(r=>(!platform||platform===r[0])&&(!st||st===r[1])&&(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&query.split(/\s+/).every(q=>(r.join(' ')+' '+(originals.get(r)||'')).toLowerCase().includes(q)))
  if(sort)rows.sort((a,b)=>a[3]==='未注明'?Number(b[3]!=='未注明'):b[3]==='未注明'?-1:sort*(parseFloat(a[3])-parseFloat(b[3])))
  $('#num').textContent=rows.length+' / '+data[day].length+' 条需求 · 点击查看详情'
  $('#list').innerHTML=rows.map(r=>{
@@ -95,11 +113,11 @@ function render(){
 }
 $('#close').onclick=()=>$('dialog').close()
 function show(r,day=data.findIndex(arr=>arr.includes(r))){
- const labels=['平台','台号','模型或品项',kinds[day]==='archive'?'对外收购价':'原报价',kinds[day]==='usd'?'日需求':'吞吐量','供货条件',kinds[day]==='usd'?'用量保障':'优先级']
+ const labels=['平台','台号','模型或品项',kinds[day]==='archive'?'对外收购价':'报价',kinds[day]==='usd'?'日需求':'吞吐量','供货条件',kinds[day]==='usd'?'用量保障':'优先级']
  const other=data.findIndex((arr,i)=>i!==day&&arr.some(x=>x.slice(0,3).every((s,j)=>s===r[j])))
  const match=other>=0&&data[other].find(x=>x.slice(0,3).every((s,i)=>s===r[i]))
  $('#tag').innerHTML=badge(r[0])+'　'+dates[day]
- $('#detail').innerHTML='<h2>'+esc(r[2])+'</h2><dl>'+[1,3,4,5,6].map(i=>'<dt>'+labels[i]+'</dt><dd>'+esc(r[i])+'</dd>').join('')+'</dl><hr style="border:0;border-top:1px solid #e2e6ee;margin:20px 0"><p class="muted">'+(match?esc(dates[other])+' '+(kinds[other]==='archive'?'对外收购价':'原报价')+' '+esc(match[3])+'。请核对两期报价口径。':'其他日期暂无平台、台号和品项均一致的记录。')+'</p><button id="copy" class="primary">复制内部明细</button><textarea hidden readonly aria-label="手动复制"></textarea>'
+ $('#detail').innerHTML='<h2>'+esc(r[2])+'</h2><dl>'+[1,3,4,5,6].map(i=>'<dt>'+labels[i]+'</dt><dd>'+esc(r[i])+(i===3&&originals.has(r)&&originals.get(r)!==r[3]?'<small class="rawprice">表格原值 '+esc(originals.get(r))+'</small>':'')+'</dd>').join('')+'</dl><hr style="border:0;border-top:1px solid #e2e6ee;margin:20px 0"><p class="muted">'+(match?esc(dates[other])+' '+(kinds[other]==='archive'?'对外收购价':'报价')+' '+esc(match[3])+'。请核对两期报价口径。':'其他日期暂无平台、台号和品项均一致的记录。')+'</p><button id="copy" class="primary">复制内部明细</button><textarea hidden readonly aria-label="手动复制"></textarea>'
  $('dialog').showModal()
  $('#copy').onclick=async()=>{
  const value=[dates[day],...r.map((s,i)=>labels[i]+'：'+s)].join('\n')
@@ -161,7 +179,26 @@ async function decodeBook(buffer){
  if(!entries.length)throw Error('empty')
  return {entries,ac}
 }
+
+const originals=new WeakMap()
+function percentage(input){
+ const raw=input.trim().replaceAll('％','%')
+ if(!/^(?:\d+(?:\.\d+)?|\.\d+)\s*%?(?:\s*[-–—~～至]\s*(?:\d+(?:\.\d+)?|\.\d+)\s*%?)*$/.test(raw))return input
+ const percent=raw.includes('%')
+ return raw.replace(/(?:\d+(?:\.\d+)?|\.\d+)\s*%?/g,n=>{
+  const num=parseFloat(n)*(percent?1:100)
+  return +num.toFixed(8)+'%'
+ }).replace(/\s*[-–—~～至]\s*/g,'–')
+}
+const fitCards=new ResizeObserver(entries=>{
+ for(const {target} of entries)if(target.isConnected)target.style.gridRowEnd='span '+Math.ceil((target.getBoundingClientRect().height+14)/2)
+})
 function install(entries,ac){
+ for(const e of entries)for(const r of e.lines){
+  originals.set(r,r[3])
+  r[3]=percentage(r[3])
+ }
+
  const archive={date:'2026.12.18',kind:'archive',lines:session.old}
  daily=entries.sort((a,b)=>b.date.localeCompare(a.date))
  const list=[...daily,archive].sort((a,b)=>b.date.localeCompare(a.date))
@@ -251,7 +288,7 @@ function overview(){
   const visible=[]
   for(const c of list){
    if(platform&&platform!==c.p||st&&st!==key(c))continue
-   const lines=c.rows.filter(r=>(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&matches(label(c)+' '+r.join(' ')))
+   const lines=c.rows.filter(r=>(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&matches(label(c)+' '+r.join(' ')+' '+(originals.get(r)||'')))
    if(!lines.length&&(pr||state||!matches(c.p+' '+label(c))))continue
    visible.push({c,lines})
   }
@@ -266,8 +303,10 @@ function overview(){
    const date=c.archive?'2026.12.18':daily.find(g=>g.lines.some(r=>r[0]===c.p))?.date
    return `<article class="panel desk"><div class="between"><div class="row">${badge(c.p)}<h2>${val(c.s)?esc(c.s):'待分配台号'}</h2></div>${c.fields.length?'<button class="access" data-account="'+list.indexOf(c)+'">登录资料</button>':'<small>未关联账号</small>'}</div>
    <div class="caption">${c.archive?'历史用途 · 当前待确认':!val(c.s)?'未指定台号':lines.length?'适合跑':'用途待确认'}<small>${esc(date||'')}</small></div>
-   ${lines.map(r=>`<button class="work" data-job="${jobs.push(r)-1}"><span class="between"><strong>${esc(r[2])}</strong><span class="${val(r[3])?'price':'muted'}">${c.archive?'历史 ':''}${val(r[3])?esc(r[3]):'未报价'}</span></span><small>${[r[5],r[4],r[6]].filter(val).map(esc).join(' · ')}</small></button>`).join('')||'<p class="muted">最新表格未指定该台的模型或用途</p>'}</article>`
+   ${lines.map(r=>`<button class="work" data-job="${jobs.push(r)-1}"><span class="between"><strong>${esc(r[2])}</strong><span class="${val(r[3])?(r[3].length>8?'price multi':'price'):'muted'}">${c.archive?'历史 ':''}${val(r[3])?esc(r[3]):'未报价'}</span></span><span class="terms">${val(r[5])?'<span>'+esc(r[5])+'</span>':''}${val(r[4])?'<em>'+esc(r[4])+'</em>':''}${val(r[6])?'<em class="rank">'+esc(r[6])+'</em>':''}</span></button>`).join('')||'<p class="muted">最新表格未指定该台的模型或用途</p>'}</article>`
   }).join('')||'<div class="panel empty">未找到匹配的台子或需求</div>'
+  fitCards.disconnect()
+  all('#cards > *').forEach(el=>fitCards.observe(el))
   all('[data-job]').forEach(b=>b.onclick=()=>{const r=jobs[b.dataset.job];show(r,data.findIndex(arr=>arr.includes(r)))})
   all('[data-account]').forEach(b=>b.onclick=()=>accountDialog(list[b.dataset.account]))
  }
