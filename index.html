@@ -17,7 +17,7 @@ dialog{width:min(470px,94vw);border:none;border-radius:20px;padding:26px;color:i
 .rate,.price{overflow-wrap:anywhere}.price{font-size:19px}
 @media(max-width:780px){.hero:has(#date){padding-top:58px}.hero #date{left:18px;right:auto}.hero:has(#date) .eyebrow{display:none}.hero h1{margin-top:0}}
  .sync{margin-bottom:14px}.sync button,.card button{font-size:13px;color:#3641d6;padding:6px 11px}.group{margin:25px 0}.group h2{margin-bottom:12px}.group small{font-weight:450}.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px}.card{padding:20px}.card h3{margin:0;font-size:19px}.card>.between{margin-bottom:13px}.job,.field{border-top:1px solid #e8ebf2;padding-top:10px;margin-top:9px}.job p{font-size:13px;color:var(--dim);margin-top:3px}.field span{overflow-wrap:anywhere;flex:1;white-space:pre-wrap}.field button{padding:6px 9px}.card,.line{overflow-wrap:anywhere}dialog{max-height:88svh} @media(max-width:540px){.sync small{font-size:11px}.sync button{flex-shrink:0}.hero .stats b{font-size:20px}nav button{font-size:13px}}
-#rails{background:#e9ecf4;padding:8px 16px;border-radius:14px}.rail,.rail>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.rail{padding:6px 0;display:grid;grid-template-columns:80px 1fr}.rail+.rail{border-top:1px solid #dce0ec}.rail .badge{justify-self:start;background:white}.rail button{padding:6px 13px;background:transparent;border:0;color:#505d78}.rail button:hover{background:#fff}.rail button[aria-pressed=true]{background:var(--blue);color:white}.summary{margin:10px 0}.summary .row{gap:0}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.desk{padding:18px 20px;overflow-wrap:anywhere}.desk h2{font-size:18px}.access{font-size:13px;background:#eff1ff;border:0;color:#3543c1}.caption{display:flex;align-items:center;justify-content:space-between;color:#505f7b;font-size:13px;margin:13px 0 6px}.caption small{font-size:12px}.work{display:block;border:0;border-top:1px solid #e8ecf4;border-radius:0;text-align:left;width:100%;padding:12px 0}.work:last-child{padding-bottom:4px}.work .between{align-items:baseline}.work .between>span{flex-shrink:0}.work small{display:block;margin-top:5px}.work:hover{background:#f5f7ff}.desk:has(.work:nth-of-type(2)){grid-column:span 1}#cards:has(>:only-child){grid-template-columns:1fr}#cards:has(>:only-child) .work{padding-block:15px}
+.summary{margin:10px 0}.summary .row{gap:0}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.desk{padding:18px 20px;overflow-wrap:anywhere}.desk h2{font-size:18px}.access{font-size:13px;background:#eff1ff;border:0;color:#3543c1}.caption{display:flex;align-items:center;justify-content:space-between;color:#505f7b;font-size:13px;margin:13px 0 6px}.caption small{font-size:12px}.work{display:block;border:0;border-top:1px solid #e8ecf4;border-radius:0;text-align:left;width:100%;padding:12px 0}.work:last-child{padding-bottom:4px}.work .between{align-items:baseline}.work .between>span{flex-shrink:0}.work small{display:block;margin-top:5px}.work:hover{background:#f5f7ff}.desk:has(.work:nth-of-type(2)){grid-column:span 1}#cards:has(>:only-child){grid-template-columns:1fr}#cards:has(>:only-child) .work{padding-block:15px}
 @media(max-width:1050px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#cards{grid-template-columns:1fr}.rail{grid-template-columns:60px 1fr;align-items:baseline}.rail button{padding:7px 9px;font-size:13px}#rails{padding:4px 10px}.desk{padding:16px}.unified .tabs button{font-size:13px;flex:auto}.summary .ghost{font-size:12px}.summary{margin:7px 0}.hero:not(:has(#date)){padding-top:18px}}
 .hero:has(+.unified){padding:20px 30px}.hero:has(+.unified) h1{font-size:27px;margin-bottom:10px}.unified{margin-top:16px}.summary{margin:5px 0}.rail button{background:#ffffff80}
@@ -47,7 +47,15 @@ header{padding-block:10px;gap:8px}nav button{padding:5px}.sync{margin-bottom:8px
 .tabs{flex-wrap:wrap}.tabs button{white-space:nowrap}.rail{grid-template-columns:minmax(85px,auto) 1fr}.rail .badge{letter-spacing:0;max-width:122px}.desk>.between{flex-wrap:wrap}.desk .row{flex-wrap:wrap}.desk .badge{letter-spacing:0}.desk>.between>button{white-space:nowrap}.field{overflow-wrap:anywhere}
 @media(max-width:780px){.tabs,.unified .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.tabs button,.unified .tabs button{font-size:12px;padding:7px 2px;white-space:normal;overflow-wrap:anywhere}.tabs button:has(+button:last-child):nth-child(6){grid-column:span 2}.rail{grid-template-columns:70px 1fr}.rail .badge{max-width:70px;overflow-wrap:anywhere}.hero select{max-width:94%}}
 .notices{margin:12px 0;background:#fff6e8;color:#814714;padding:10px 16px;border:1px solid #f3ddba;border-radius:12px;font-size:13px}.notices summary{cursor:pointer;font-weight:600}.notices p{margin:8px 0 0;border-top:1px solid #efdcbc;padding-top:8px}.hero:has(+.notices){padding-block:18px}.hero:has(+.notices) h1{margin-bottom:9px;font-size:24px}.note{overflow-wrap:anywhere}.line{overflow-wrap:anywhere}.work .terms{line-height:1.65}.line .price{font-size:16px}@media(max-width:780px){.hero:has(+.notices){padding:12px 16px}.hero:has(+.notices) .eyebrow{display:none}.hero:has(+.notices) h1{font-size:19px;margin-top:0}.notices{font-size:12px;padding:9px;margin:8px 0}.line .price{max-width:110px}}
-#railbox summary{cursor:pointer;color:#424b75;padding:7px;font-weight:550;font-size:13px}#railbox[open] summary{margin-bottom:4px}@media(min-width:701px){#railbox[open] summary{display:none}}@media(max-width:700px){#railbox{background:#e9ecf4;border-radius:10px;padding:2px 7px}.hero:has(+.notices) .stats div{font-size:11px}.hero:has(+.notices) .stats{gap:4px}}
+@media(max-width:700px){.hero:has(+.notices) .stats div{font-size:11px}.hero:has(+.notices) .stats{gap:4px}}
+.products{flex:1;min-width:0;display:grid;gap:8px}.products .types{flex:initial}.products b{min-width:55px;font-size:13px;color:#48546f}.products [data-family]{font-weight:650}.products [data-type][aria-pressed=true]{background:#e6ebff;color:#283b94;border-color:#abb9f1}
+@media(max-width:780px){.products{flex-basis:100%}}
+dialog:has(.luoGrid){width:min(1140px,96vw);padding:18px}
+.luoGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.luoGrid section{background:#f5f6fa;border-radius:14px;padding:14px;min-width:0}
+.luoGrid h2{margin:0 0 10px;font-size:18px}.luoValue{overflow-wrap:anywhere;margin:6px 0}
+.luoGrid .field button{padding:4px 8px;margin-right:4px}
+@media(max-width:860px){.luoGrid{grid-template-columns:repeat(4,230px);overflow-x:auto;scroll-snap-type:x proximity}.luoGrid section{scroll-snap-align:start}}
 </style>
 <div id="gate"><div id="login"><div class="cover dark"><div class="brand"><span class="mark"><i></i><i></i><i></i></span>Tide</div><h1>内部报价台</h1><div class="eyebrow">TIDE / TEAM DESK</div></div>
 <form><h2>解锁工作台</h2><p class="muted">使用团队统一密码查看报价与收货需求</p><label for="pw">访问密码</label><input id="pw" type="password" autocomplete="current-password" required placeholder="输入团队密码"><button class="primary">进入工作台　→</button><p id="error" role="alert"></p><small>Google Sheets · 只读</small></form></div></div>
@@ -124,19 +132,28 @@ function render(){
 $('#close').onclick=()=>$('dialog').close()
 function show(r,day=data.findIndex(arr=>arr.includes(r))){
  const labels=['平台','台号','模型或品项',kinds[day]==='archive'?'对外收购价':noUnit(r)?'报价（单位未注明）':'报价',kinds[day]==='usd'?'日需求':'吞吐量','供货条件',kinds[day]==='usd'?'用量保障':'优先级 / 状态']
- const other=data.findIndex((arr,i)=>i!==day&&kinds[i]===kinds[day]&&dates[i]!==dates[day]&&arr.some(x=>region(x)===region(r)&&x.slice(0,3).every((s,j)=>s===r[j])))
+ const other=page===0?-1:data.findIndex((arr,i)=>i!==day&&kinds[i]===kinds[day]&&dates[i]!==dates[day]&&arr.some(x=>region(x)===region(r)&&x.slice(0,3).every((s,j)=>s===r[j])))
  const match=other>=0&&data[other].find(x=>region(x)===region(r)&&x.slice(0,3).every((s,i)=>s===r[i]))
  $('#tag').innerHTML=badge(r[0])+'　'+dates[day]
- $('#detail').innerHTML='<h2>'+esc(r[2])+'</h2><dl><dt>渠道</dt><dd>'+esc(channel(r))+'</dd><dt>地区</dt><dd>'+esc(region(r))+'</dd>'+[1,3,4,5,6].map(i=>'<dt>'+labels[i]+'</dt><dd>'+esc(r[i])+(i===3&&originals.has(r)&&originals.get(r)!==r[3]?'<small class="rawprice">表格原值 '+esc(originals.get(r))+(converted.has(r)?' ÷ 6.7 × 100%':'')+'</small>':'')+'</dd>').join('')+'</dl><hr style="border:0;border-top:1px solid #e2e6ee;margin:20px 0"><p class="muted">'+(match?esc(dates[other])+' '+(kinds[other]==='archive'?'对外收购价':'报价')+' '+esc(match[3])+'。请核对两期报价口径。':'其他日期暂无平台、台号、品项和地区均一致的记录。')+'</p><button id="copy" class="primary">复制内部明细</button><textarea hidden readonly aria-label="手动复制"></textarea>'
+ $('#detail').innerHTML='<h2>'+esc(r[2])+'</h2><dl><dt>AI 产品</dt><dd>'+esc(family(r))+'</dd><dt>标签</dt><dd>'+esc(channel(r))+'</dd><dt>地区</dt><dd>'+esc(region(r))+'</dd>'+[1,3,4,5,6].map(i=>'<dt>'+labels[i]+'</dt><dd>'+esc(r[i])+(i===3&&originals.has(r)&&originals.get(r)!==r[3]?'<small class="rawprice">表格原值 '+esc(originals.get(r))+(converted.has(r)?' ÷ 6.7 × 100%':'')+'</small>':'')+'</dd>').join('')+'</dl>'+(page===0?'':'<hr style="border:0;border-top:1px solid #e2e6ee;margin:20px 0"><p class="muted">'+(match?esc(dates[other])+' '+(kinds[other]==='archive'?'对外收购价':'报价')+' '+esc(match[3])+'。请核对两期报价口径。':'其他日期暂无平台、台号、品项和地区均一致的记录。')+'</p>')+'<button id="copy" class="primary">复制内部明细</button><textarea hidden readonly aria-label="手动复制"></textarea>'
  $('dialog').showModal()
  $('#copy').onclick=async()=>{
- const value=[dates[day],'渠道：'+channel(r),'地区：'+region(r),...r.map((s,i)=>labels[i]+'：'+s)].join('\n')
+ const value=[dates[day],'AI 产品：'+family(r),'标签：'+channel(r),'地区：'+region(r),...r.map((s,i)=>labels[i]+'：'+s)].join('\n')
  try{await navigator.clipboard.writeText(value);$('#copy').textContent='已复制 ✓'}catch{const a=$('textarea');a.hidden=false;a.value=value;a.select();$('#copy').textContent='请手动复制下方文字'}
  }
 }
 let session, accounts=[], daily=[], kinds=[],  synced='',pending=false,issue=false,version=0
 const val=s=>s&&s!=='—'&&s!=='未注明'
-const stationKey=(p,s)=>p+'|'+s.replace(/\s+/g,'')
+// Only fold explicit TOSTCO number + code/name labels, never partial numbers or A/B variants.
+function stationKey(p,s){
+ const number=p==='TOSTCO'&&s.trim().match(/^(\d+号台)(?:\s*·\s*[A-Za-z]+(?:\s+[^\d·]+)?)?$/)
+ return p+'|'+(number?number[1]:s.replace(/\s+/g,''))
+}
+const tostcoNames=['KM Keyman','ST 科研专精','FP 南帝','ZP 东邪','DW 西毒','YD 鹅厂龙头','TD 手动拉满']
+function tostcoLabel(s){
+ const n=s.trim().match(/^([1-7])号台$/)
+ return n?s.trim()+' · '+tostcoNames[+n[1]-1]:s.replace(/\s+/g,' ').trim()
+}
 const held=r=>/待核实|已暂停|^暂停$/.test(r[6])||r[1]==='待核实'
 function clockText(v){
  if(!v)return ''
@@ -176,7 +193,13 @@ function extraSheet(rows,entries,ac){
  if(!lines.length)return
  entries.push({date:'',kind:'direct',lines})
  if(accountsAt>=0)for(const r of rows.slice(accountsAt+1)){
-  if(!r.B||!r.C||!lines.some(l=>l[0]===r.B.trim()))continue
+  if(!r.B||!r.C)continue
+  const number=r.B.match(/([123])号台/)
+  if(number&&/子账号/.test(r.F||'')&&new RegExp('^'+['','nova','user','alpha'][+number[1]],'i').test(r.D?.trim()||'')){
+   ac.push({p:'罗总',s:number[0],fields:[['网址',r.C],['账号',r.D],['密码',r.E],['身份与说明',r.F]].filter(f=>val(f[1]))})
+   continue
+  }
+  if(!lines.some(l=>l[0]===r.B.trim()))continue
   ac.push({p:r.B.trim(),s:'平台账号',fields:[['网址',r.C],['账号',r.D],['密码',r.E],['身份与说明',r.F]].filter(f=>val(f[1]))})
  }
 }
@@ -236,9 +259,15 @@ async function decodeBook(buffer){
    continue
   }
   const usd=rows[start].F?.includes('日需求'),date=[d[1]||'2026',d[2].padStart(2,'0'),d[3].padStart(2,'0')].join('.')
+  const quoteColumn=Object.keys(rows[start]).find(k=>rows[start][k]?.trim?.()==='原报价')
   const lines=body.filter(r=>r.B&&r.D?.trim()&&!/总需求|合计|小计/.test(r.B)).map(r=>{const line=[r.B.trim(),r.C?.trim()||'未注明',r.D.trim(),val(r.E)?r.E:'未注明',usd&&r.F&&Number.isFinite(+r.F)?'$'+Number(r.F).toLocaleString('en-US')+' / 日':r.F||'—',r.G||'—',r.H||'—'];if(rows[start].I==='消息时间'&&r.I)line[5]=[line[5],'消息 '+clockText(r.I)].filter(val).join(' · ')
+  if(line[0]==='TOSTCO'&&!usd){
+   const price=quoteColumn&&r[quoteColumn]?.trim()
+   line[1]=tostcoLabel(line[1])
+   line[3]=val(price)?price:'未注明'
+  }
   if(r.ratio)ratioRows.add(line);if(/^(地区|区域|Region)$/i.test(rows[start].I?.trim())&&val(r.I?.trim()))regions.set(line,r.I.trim());return line})
-  if(lines.length)entries.push({date,lines,kind:usd?'usd':'raw'})
+  if(lines.length)entries.push({date,lines,kind:usd?'usd':'raw',tostcoOriginal:!!quoteColumn})
  }
  if(!entries.length)throw Error('empty')
  return {entries,ac}
@@ -255,7 +284,9 @@ function percentage(input){
 const fitCards=new ResizeObserver(entries=>{
  for(const {target} of entries)if(target.isConnected)target.style.gridRowEnd='span '+Math.ceil((target.getBoundingClientRect().height+14)/2)
 })
+let manualTostco=null
 function install(entries,ac){
+ manualTostco=null
  for(const e of entries)for(const r of e.lines){
   originals.set(r,r[3])
   if(ratioRows.has(r)||session.latest?.includes(r)||(r[0]==='罗总'&&/隔日结/.test(r[6])&&/^\d+\.\d+$/.test(r[3].trim())&&+r[3]<=2))r[3]=percentage(r[3])
@@ -269,13 +300,26 @@ function install(entries,ac){
  notices=latest?.lines.filter(held)||[]
  for(const e of entries)e.lines=e.lines.filter(r=>!held(r))
  const archive={date:'2026.12.18',kind:'archive',lines:session.old}
- daily=latest?[latest]:entries.filter(e=>e.kind!=='log')
- const list=[...entries.filter(e=>e.lines.length&&(e.kind!=='direct'||!entries.some(x=>x.kind==='log'&&!x.date))),archive].sort((a,b)=>b.date.localeCompare(a.date))
+ // Keep prior station records available without treating them as today's demand.
+ daily=entries.filter(e=>['raw','usd','direct'].includes(e.kind))
+  .sort((a,b)=>Number(b===latest)-Number(a===latest)||b.date.localeCompare(a.date))
+ const list=[...entries.filter(e=>e.lines.length),archive].sort((a,b)=>b.date.localeCompare(a.date))
  data=list.map(e=>e.lines);kinds=list.map(e=>e.kind);accounts=ac
  dates=list.map(e=>e.kind==='log'?(e.date||'日期未注明')+' · 变化记录':e.kind==='direct'?'平台报价 · 日期未注明':e.date+(e.kind==='archive'?' · TOSTCO 存档':e.kind==='usd'?' · 日需求':''))
 }
+const localToken='__TIDE_LOCAL__'
+const localSync=/^[a-f0-9]{48}$/.test(localToken)&&location.hostname==='127.0.0.1'
+const quoteBackup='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'
+async function offlineQuotes(id){
+ const bytes=Uint8Array.from(atob(quoteBackup),c=>c.charCodeAt(0))
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('Tide-quote-v1:'+id))
+ const key=await crypto.subtle.importKey('raw',hash,'AES-GCM',false,['decrypt'])
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
+ return {...JSON.parse(new TextDecoder().decode(raw)),kind:'raw',offline:true,tostcoOriginal:true}
+}
 function syncLabel(){
- $('#syncState').textContent=(pending?'正在读取 Google Sheets…':issue?'同步失败 · '+(synced?'上次成功 '+synced:'显示存档'):synced?'Google Sheets · '+synced+' 已同步':'正在连接 Google Sheets')
+ const fallback=synced?'上次成功 '+synced:manualTostco?'TOSTCO · '+manualTostco.date+' 本地报价':'等待最新报价'
+ $('#syncState').textContent=pending?'正在读取 Google Sheets… · '+fallback:issue?'同步失败 · '+issue+' · '+fallback:synced?'Google Sheets · '+synced+' 已同步':'正在连接 Google Sheets'
  $('#syncBtn').disabled=pending
 }
 async function refresh(){
@@ -283,70 +327,144 @@ async function refresh(){
  const token=version
  pending=true;syncLabel()
  try{
-  const res=await fetch('https://docs.google.com/spreadsheets/d/'+session.id+'/export?format=xlsx&ts='+Date.now(),{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(25000)})
-  if(!res.ok)throw Error('access')
-  const {entries,ac}=await decodeBook(await res.arrayBuffer())
+  const options={credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(localSync?72000:25000)}
+  const res=localSync?await fetch('/sync',{...options,method:'POST',headers:{'X-Tide':localToken},body:session.id}):
+   await fetch('https://docs.google.com/spreadsheets/d/'+session.id+'/export?format=xlsx&ts='+Date.now(),options)
+  if(!res.ok)throw Error('HTTP '+res.status)
+  const {entries,ac}=await decodeBook(await res.arrayBuffer()).catch(()=>{throw Error('xlsx')})
   if(token!==version)return
-  const expanded=$('#railbox')?.open,stamp=dates[day],filters=['#q','#station','#prio','#state','#channel','#region'].map(k=>$(k)?.value),prev=platform,prevSort=sort,scroll=scrollY
+  const stamp=dates[day],filters=['#q','#station','#prio','#state','#family','#channel','#region'].map(k=>$(k)?.value),prev=platform,prevSort=sort,scroll=scrollY
   install(entries,ac);issue=false;synced=new Date().toLocaleTimeString('zh-CN',{hour12:false})
   $('dialog').close();$('#detail').replaceChildren()
   openPage(page,page===1?Math.max(0,dates.indexOf(stamp)):0)
   if(page!==2){
    if(prev)all('.tabs button').find(b=>b.textContent===prev)?.click()
-   ;['#q','#station','#prio','#state','#channel','#region'].forEach((k,i)=>{if(filters[i]){$(k).value=filters[i];if($(k).selectedIndex===-1)$(k).selectedIndex=0}})
-   if($('#railbox'))$('#railbox').open=expanded??true
+   ;['#q','#station','#prio','#state','#family','#channel','#region'].forEach((k,i)=>{if(filters[i]){$(k).value=filters[i];if($(k).selectedIndex===-1)$(k).selectedIndex=0}})
    if(!all('[data-type]').some(b=>b.dataset.type===$('#channel').value))$('#channel').value=''
    $('#channel').oninput()
    if(prevSort)$('#msort').click()
    if(prevSort===-1)$('#msort').click()
-   if(page===0)$('#station').oninput();else render()
+   if(page===1)render()
   }
   scrollTo(0,scroll)
- }catch{if(token===version)issue=true}
+  }catch(e){
+  if(token===version)issue=e.message==='xlsx'?'表格解析失败':/^HTTP \d+$/.test(e.message)?e.message:e.name==='TimeoutError'?'下载超时':e.name==='TypeError'&&!localSync?'浏览器无法读取表格，请双击「启动同步.command」':'本机连接或页面更新失败'
+ }
  finally{if(token===version){pending=false;syncLabel()}}
 }
 $('#syncBtn').onclick=refresh
-function start(payload){
+async function start(payload){
  version++;session=payload;synced='';issue=false;pending=false
  if(payload.snapshot)install(payload.snapshot,[]);else install([...(payload.direct?[{date:'',kind:'direct',lines:payload.direct}]:[]),{date:'2026.12.22',kind:'raw',lines:payload.latest},{date:'2026.12.18',kind:'usd',lines:payload.usd}],[])
- openPage(0);refresh();timer=setInterval(refresh,600000)
+ const token=version
+ const backup=await offlineQuotes(payload.id).catch(()=>null)
+ if(token!==version)return
+ if(backup){
+  manualTostco=backup
+  data.push(backup.lines);dates.push(backup.date+' · TOSTCO 原报价');kinds.push('raw')
+ }
+ openPage(0);refresh()
+ let displayedDay=todayCN(),last=Date.now()
+ timer=setInterval(()=>{
+  if(todayCN()!==displayedDay){
+   displayedDay=todayCN()
+   if(page===0){$('dialog').close();openPage(0)}
+   last=0
+  }
+  if(Date.now()-last>=600000){last=Date.now();refresh()}
+ },15000)
 }
 function stop(){
- version++;clearInterval(timer);session=null;notices=[];accounts=[];daily=[];kinds=[];dates=[];pending=false;$('dialog').close()
+ version++;manualTostco=null;clearInterval(timer);session=null;notices=[];accounts=[];daily=[];kinds=[];dates=[];pending=false;$('dialog').close()
 }
-function stationCards(){
- const cards=new Map(),seen=new Set()
- const globalAccounts=new Map(accounts.filter(a=>a.s==='平台账号').map(a=>[a.p,a]))
- for(const a of accounts)if(a.s!=='平台账号')cards.set(stationKey(a.p,a.s),{...a,rows:[]})
- for(const group of daily){
-  const active=new Set(group.lines.map(r=>r[0]).filter(p=>!seen.has(p)))
-  for(const r of group.lines){
-   const p=r[0],s=globalAccounts.has(p)&&!val(r[1])?'平台账号':r[1]
-   if(!active.has(p))continue
-   const key=stationKey(p,s)
-   if(!cards.has(key))cards.set(key,{p,s,fields:globalAccounts.get(p)?.fields||[],rows:[],shared:globalAccounts.has(p)})
-   const card=cards.get(key);card.date=group.date;card.rows.push(r)
+const overviewPlatforms=['TOSTCO','9002.0','开元未来','量序云','罗总','上市公司','RH','TokenSpaceX','ZKT']
+function todayCN(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+ return ['year','month','day'].map(k=>parts.find(x=>x.type===k).value).join('.')
+}
+function stationCards(today=todayCN()){
+ const cards=new Map(),byStation=new Map(),shared=new Map()
+ for(const a of accounts){
+  if(a.s==='平台账号')shared.set(a.p,a)
+  else{
+   const k=stationKey(a.p,a.s)
+   byStation.set(k,byStation.has(k)?null:a)
   }
-  active.forEach(p=>seen.add(p))
+ }
+ const source=daily.find(g=>g.kind==='raw'&&g.date===today)
+ for(const group of [source,manualTostco]){
+  if(!group||group.date!==today)continue
+  for(const r of group.lines){
+   const p=r[0]
+   if(!overviewPlatforms.includes(p)||held(r)||/^(?:无需求|暂无需求|今日无需求|停止收货|已结束)$/.test(r[6]?.trim()))continue
+   if(p==='TOSTCO'&&(group!==(manualTostco||source)||!group.tostcoOriginal))continue
+   const s=p==='TOSTCO'?tostcoLabel(r[1]):shared.has(p)&&!val(r[1])?'平台账号':r[1]
+   const key=stationKey(p,s),a=byStation.has(key)?byStation.get(key):shared.get(p)
+   if(!cards.has(key))cards.set(key,{p,s,date:today,rows:[],fields:a?.fields||[],shared:a?.s==='平台账号',offline:!!group.offline})
+   cards.get(key).rows.push(r)
+  }
+ }
+ // An account without a current demand gets one login-only card.
+ for(const [key,a] of byStation){
+  if(!a||!overviewPlatforms.includes(a.p)||cards.has(key)||!a.fields.length||a.p==='罗总')continue
+  cards.set(key,{...a,s:a.p==='TOSTCO'?tostcoLabel(a.s):a.s,date:today,rows:[]})
+ }
+ for(const [p,a] of shared){
+  if(overviewPlatforms.includes(p)&&a.fields.length&&![...cards.values()].some(c=>c.p===p))
+   cards.set(stationKey(p,a.s),{...a,date:today,rows:[],shared:true})
  }
  return [...cards.values()]
 }
 const regions=new WeakMap()
-const groups=['OpenAI','AWS','AZ','Claude 官 K','VT','Gemini AS','AGY','Copilot','Claude / A 社','OR','CCmax','MiniMax','其他']
+const groups=['OpenAI','AWS','AZ','Claude 官 K','VT','Gemini AS','Gemini','AGY','Copilot','Claude / A 社','OR','CCmax','MiniMax','其他']
 function channel(r){
  const m=r[2].replace(/\s/g,'').toUpperCase()
+ if(/VT|VERTEX/.test(m))return 'VT'
+ if(/AWS/.test(m))return 'AWS'
  if(/^(AZ|AZURE|微软)/.test(m))return 'AZ'
  if(/GEMINI[·.-]?AS/.test(m))return 'Gemini AS'
  if(/^AGY/.test(m))return 'AGY'
  if(/^COPILOT/.test(m))return 'Copilot'
- if(/^AWS/.test(m))return 'AWS'
  if(/^(ORCLAUDE|OPENROUTER)/.test(m))return 'OR'
- if(/VT|VERTEX/.test(m))return 'VT'
- if(/OAI|OPENAI/.test(m))return 'OpenAI'
- if(/CLAUDE|A社|ANTHROPIC/.test(m))return /官(?:方)?K|官方API/.test(m)?'Claude 官 K':'Claude / A 社'
+ if(/GEMINI|GOOGLE|谷歌/.test(m))return 'Gemini'
+ if(/GPT|OAI|OPENAI|CODEX/.test(m))return 'OpenAI'
+ if(/CLAUDE|A社|ANTHROPIC|SONNET|HAIKU|OPUS/.test(m))return /官(?:方)?K|官方API/.test(m)?'Claude 官 K':'Claude / A 社'
  if(/CCMAX/.test(m))return 'CCmax'
  if(/MINIMAX/.test(m))return 'MiniMax'
  return '其他'
+}
+const families=['OpenAI','Claude','Gemini','其他']
+function family(r){
+ const m=r[2].replace(/\s/g,'').toUpperCase()
+ if(/VT|VERTEX/.test(m))return 'Gemini'
+ if(/AWS/.test(m))return 'Claude'
+ if(/CLAUDE|ANTHROPIC|A社|CCMAX|SONNET|OPUS|HAIKU/.test(m))return 'Claude'
+ if(/GEMINI|GOOGLE|谷歌|AGY|ANTIGRAVITY/.test(m))return 'Gemini'
+ if(/GPT|OAI|OPENAI|CODEX|^(AZ|微软)/.test(m))return 'OpenAI'
+ return '其他'
+}
+function familySections(visible,direction){
+ const sections=new Map([...families,'今日无任务'].map(f=>[f,[]]))
+ for(const {c,lines} of visible){
+  if(!lines.length){
+   sections.get('今日无任务').push({c,lines})
+   continue
+  }
+  const buckets=new Map()
+  for(const row of lines){
+   const f=family(row)
+   if(!buckets.has(f))buckets.set(f,[])
+   buckets.get(f).push(row)
+  }
+  for(const [f,rows] of buckets){
+   rows.sort((a,b)=>direction?priceOrder(a,direction)-priceOrder(b,direction):groups.indexOf(channel(a))-groups.indexOf(channel(b)))
+   sections.get(f).push({c,lines:rows})
+  }
+ }
+ if(direction)for(const items of sections.values()){
+  if(items[0]?.lines.length)items.sort((a,b)=>priceOrder(a.lines[0],direction)-priceOrder(b.lines[0],direction))
+ }
+ return [...sections].filter(([,items])=>items.length)
 }
 function region(r){
  if(regions.has(r))return regions.get(r)
@@ -360,84 +478,136 @@ function tags(r){
 }
 function facetBar(rows){
  const options=[...new Set(rows.map(region))].sort((a,b)=>Number(a==='地区未注明')-Number(b==='地区未注明'))
- return `<div class="facet"><div class="types" aria-label="按渠道筛选">${['全部渠道',...groups.filter(g=>(page===0&&g==='Claude 官 K')||rows.some(r=>channel(r)===g))].map((g,i)=>'<button aria-pressed="'+(!i)+'" data-type="'+(i?g:'')+'">'+g+'</button>').join('')}</div><input id="channel" type="hidden"><select id="region" aria-label="地区"><option value="">全部地区</option>${options.map(s=>'<option>'+esc(s)+'</option>').join('')}</select></div>`
+ const choices=groups.filter(g=>(page===0&&g==='Claude 官 K')||rows.some(r=>channel(r)===g))
+ return `<div class="facet"><div class="products">
+ <div class="types" role="group" aria-label="AI 产品"><b>AI 产品</b>${['',...families.filter(f=>f!=='其他'||rows.some(r=>family(r)===f))].map(f=>'<button data-family="'+f+'">'+(f||'全部')+'</button>').join('')}</div>
+ <div class="types" role="group" aria-label="细分标签"><b>标签</b>${['',...choices].map(g=>'<button data-type="'+g+'" data-parents="'+families.filter(f=>!g||rows.some(r=>channel(r)===g&&family(r)===f)||(g==='Claude 官 K'&&f==='Claude')).join(' ')+'">'+(g||'全部')+'</button>').join('')}</div></div>
+ <input id="family" type="hidden"><input id="channel" type="hidden"><select id="region" aria-label="地区"><option value="">全部地区</option>${options.map(s=>'<option>'+esc(s)+'</option>').join('')}</select></div>`
 }
 function bindFacets(update){
- const input=$('#channel')
- const change=()=>{all('[data-type]').forEach(b=>b.setAttribute('aria-pressed',input.value===b.dataset.type));update()}
+ const input=$('#channel'),product=$('#family')
+ const change=()=>{
+  if(!all('[data-family]').some(b=>b.dataset.family===product.value))product.value=''
+  all('[data-family]').forEach(b=>b.setAttribute('aria-pressed',product.value===b.dataset.family))
+  for(const b of all('[data-type]')){
+   b.style.display=product.value&&!b.dataset.parents.split(' ').includes(product.value)?'none':''
+   if(b.style.display&&input.value===b.dataset.type)input.value=''
+  }
+  all('[data-type]').forEach(b=>b.setAttribute('aria-pressed',input.value===b.dataset.type))
+  update()
+ }
+ all('[data-family]').forEach(b=>b.onclick=()=>{product.value=b.dataset.family;input.value='';change()})
+ change()
  all('[data-type]').forEach(b=>b.onclick=()=>{input.value=input.value===b.dataset.type?'':b.dataset.type;change()})
  input.oninput=change;$('#region').oninput=update
 }
 function inFacet(r){
- return (!$('#channel').value||channel(r)===$('#channel').value)&&(!$('#region').value||region(r)===$('#region').value)
+ return (!$('#family').value||family(r)===$('#family').value)&&(!$('#channel').value||channel(r)===$('#channel').value)&&(!$('#region').value||region(r)===$('#region').value)
 }
-function searchable(r){return [channel(r),region(r),...r,originals.get(r)||''].join(' ')}
+function searchable(r){return [family(r),channel(r),region(r),...r,originals.get(r)||''].join(' ')}
 function overview(){
  const list=stationCards().sort((a,b)=>Number(!val(a.s))-Number(!val(b.s))||a.s.localeCompare(b.s,'zh',{numeric:true}))
- const platforms=[...new Set(list.map(c=>c.p))].sort((a,b)=>a==='TOSTCO'?-1:b==='TOSTCO'?1:a.localeCompare(b))
- const current=list.filter(c=>!c.archive).flatMap(c=>c.rows),priority=[...new Set(current.map(r=>r[6]).filter(val))].sort()
- $('#content').innerHTML=`<section class="hero dark pop"><div class="eyebrow">TIDE / OVERVIEW</div><h1>报价总览 <span style="font-size:14px;font-weight:400">${esc(daily[0]?.date||'')}</span></h1><div class="stats">${[['有需求平台',new Set(current.map(r=>r[0])).size],['台子与账号',list.filter(c=>val(c.s)).length],['需求',current.length],['未报价',current.filter(r=>r[3]==='未注明').length]].map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')}</div></section>
- ${notices.length?`<details class="notices"><summary>待核实 ${notices.filter(r=>/待核实/.test(r[6])||r[1]==='待核实').length} 条 · 已暂停 ${notices.filter(r=>r[6].includes('暂停')).length} 条　不参与报价</summary>${notices.map(r=>'<p><b>'+esc(r[6])+' · '+esc(r[0])+' · '+esc(r[2])+(val(r[3])&&r[3]!=='待核实'?' · 原文 '+esc(r[3]):'')+'</b>　'+esc(r[5])+'</p>').join('')}</details>`:''}
+ const platforms=overviewPlatforms
+ const current=list.flatMap(c=>c.rows),priority=[...new Set(current.map(r=>r[6]).filter(val))].sort()
+ $('#content').innerHTML=`<section class="hero dark pop"><div class="eyebrow">TIDE / OVERVIEW</div><h1>报价总览 <span style="font-size:14px;font-weight:400">${todayCN()}</span></h1><div class="stats">${[['有需求平台',new Set(current.map(r=>r[0])).size],['台子与账号',list.length],['当日需求',current.length],['未报价',current.filter(r=>r[3]==='未注明').length]].map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')}</div></section>
  <div class="tools unified"><div class="tabs">${['全部',...platforms].map(p=>'<button>'+esc(p)+'</button>').join('')}</div>
  <div class="row filters"><input type="search" id="q" aria-label="搜索" placeholder="搜索模型或台号"><select id="prio" aria-label="优先级与用量"><option value="">优先级与用量</option>${priority.map(s=>'<option>'+esc(s)+'</option>').join('')}<option value="—">未分级</option></select><select id="state" aria-label="报价状态"><option>全部报价</option><option>已报价</option><option>未报价</option></select></div></div>
  ${facetBar(list.flatMap(c=>c.rows))}
- <details id="railbox" open><summary>按台号切换</summary><div id="rails" aria-label="切换台号"></div></details><input hidden id="station">
  <div class="between summary"><small id="num" aria-live="polite"></small><div class="row"><button id="msort" class="ghost">价格 ↕</button><button id="reset" class="ghost">重置筛选</button></div></div>
- <div id="cards"></div><div class="foot"><small>仅对百分比报价排序 · 按主表日期展示，旧报价见历史页 · 点击品项可复制明细 · 每 10 分钟同步</small></div>`
+ <div id="tostcoImport" hidden class="panel"><label>TOSTCO · 可双击「启动同步.command」联网读取报价和登录资料，或单独载入原表 XLSX <input id="tostcoFile" type="file" accept=".xlsx"></label><small role="status" id="tostcoError"></small></div>
+ <div id="cards"></div><div class="foot"><small>仅对百分比报价排序 · 仅展示北京时间当天需求，空闲台保留登录资料 · 点击品项可复制明细 · 每 10 分钟同步</small></div>`
  waves($('.hero'))
- $('#railbox').open=!matchMedia('(max-width:700px)').matches
- const key=c=>stationKey(c.p,c.s),label=c=>val(c.s)?c.s:'待分配'
- function rails(){
+ const label=c=>val(c.s)?c.s:'待分配'
+ $('#tostcoFile').onchange=async e=>{
+  const file=e.target.files[0],token=version,error=$('#tostcoError')
+  if(!file)return
+  try{
+   const book=await decodeBook(await file.arrayBuffer())
+   if(token!==version||!e.target.isConnected)return
+   const latest=book.entries.filter(g=>g.kind==='raw').sort((a,b)=>b.date.localeCompare(a.date))[0]
+   if(!latest?.tostcoOriginal||latest.date<(manualTostco?.date||daily[0]?.date||''))throw Error()
+   const rows=latest.lines.filter(r=>r[0]==='TOSTCO'&&!held(r))
+   if(!rows.length)throw Error()
+   for(const r of rows){
+    originals.set(r,r[3])
+    if(ratioRows.has(r))r[3]=percentage(r[3])
+   }
+   const group={...latest,lines:rows}
+   daily=daily.map(g=>({...g,lines:g.lines.filter(r=>r[0]!=='TOSTCO')}))
+   manualTostco=group
+   accounts=accounts.filter(a=>a.p!=='TOSTCO').concat(book.ac.filter(a=>a.p==='TOSTCO'))
+   const i=dates.findIndex(d=>d.endsWith(' · TOSTCO 原报价'))
+   if(i>=0){data.splice(i,1);dates.splice(i,1);kinds.splice(i,1)}
+   data.push(rows);dates.push(group.date+' · TOSTCO 原报价');kinds.push('raw')
+   openPage(0);all('.tabs button').find(b=>b.textContent==='TOSTCO')?.click()
+  }catch{error.textContent='未导入。请检查日期、TOSTCO 台号和原报价列。'}
+ }
+ function updatePlatforms(){
+  $('#tostcoImport').hidden=platform!=='TOSTCO'||!!daily[0]?.tostcoOriginal
   all('.tabs button').forEach((b,j)=>{const active=(platforms[j-1]||'')===platform;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)})
-  $('#rails').innerHTML=platforms.filter(p=>!platform||platform===p).map(p=>`<div class="rail">${badge(p)}<div>${list.filter(c=>c.p===p).map(c=>'<button data-idx="'+list.indexOf(c)+'">'+esc(label(c))+'</button>').join('')}</div></div>`).join('')
-  all('[data-idx]').forEach(b=>b.onclick=()=>{const k=key(list[b.dataset.idx]);$('#station').value=$('#station').value===k?'':k;draw()})
  }
  function draw(){
-  const st=$('#station').value,query=$('#q').value.trim().toLowerCase().split(/\s+/),pr=$('#prio').value,state=$('#state').selectedIndex
-  all('[data-idx]').forEach(b=>b.setAttribute('aria-pressed',key(list[b.dataset.idx])===st))
+  const query=$('#q').value.trim().toLowerCase().split(/\s+/),pr=$('#prio').value,state=$('#state').selectedIndex
   const matches=s=>query.every(q=>s.toLowerCase().includes(q))
   const visible=[]
   for(const c of list){
-   if(platform&&platform!==c.p||st&&st!==key(c))continue
+   if(platform&&platform!==c.p)continue
    const lines=c.rows.filter(r=>inFacet(r)&&(!pr||r[6]===pr)&&(!state||(state===2)===(r[3]==='未注明'))&&matches(label(c)+' '+searchable(r)))
-   if(!lines.length&&($('#channel').value||$('#region').value||pr||state||!matches(c.p+' '+label(c))))continue
+   if(!lines.length&&(c.rows.length||pr||state||$('#family').value||$('#channel').value||$('#region').value||!matches(c.p+' '+label(c)+' 今日无任务')))continue
    visible.push({c,lines})
   }
-  const order=r=>priceOrder(r,sort)
-  if(sort){
-   visible.forEach(v=>v.lines.sort((a,b)=>order(a)-order(b)))
-   visible.sort((a,b)=>Math.min(...a.lines.map(order))-Math.min(...b.lines.map(order)))
-  }else visible.sort((a,b)=>Number(!a.lines.length||!!a.c.archive)-Number(!b.lines.length||!!b.c.archive)||platforms.indexOf(a.c.p)-platforms.indexOf(b.c.p))
-  const jobs=[]
+  visible.sort((a,b)=>platforms.indexOf(a.c.p)-platforms.indexOf(b.c.p))
+  const sections=familySections(visible,sort),jobs=[]
   $('#msort').disabled=!visible.some(v=>v.lines.some(r=>isPct(r[3])))
-  $('#num').textContent=visible.filter(v=>val(v.c.s)).length+' 个台子 · '+visible.reduce((n,v)=>n+(v.c.archive?0:v.lines.length),0)+' 条需求'
-  const grouped=!st&&!sort&&!$('#channel').value
-  const sections=grouped?[...groups,'用途待确认'].map(g=>[g,visible.map(({c,lines})=>({c,lines:lines.filter(r=>channel(r)===g),empty:!lines.length})).filter(v=>g==='用途待确认'?v.empty:v.lines.length)]):[['',visible]]
-  $('#cards').innerHTML=sections.filter(([,items])=>items.length).map(([g,items])=>(g?'<h2 class="channelTitle">'+esc(g)+'</h2>':'')+items.map(({c,lines})=>{
+  $('#num').textContent=sections.reduce((n,[,items])=>n+items.length,0)+' 张卡片 · '+visible.reduce((n,v)=>n+v.lines.length,0)+' 条当日需求'+(visible.some(v=>v.c.offline)?' · 含当日离线报价':'')
+  $('#cards').innerHTML=sections.map(([g,items])=>(g?'<h2 class="channelTitle">'+esc(g)+'</h2>':'')+items.map(({c,lines})=>{
 
-   const date=c.archive?'2026.12.18':daily.find(g=>g.lines.some(r=>r[0]===c.p))?.date
-   return `<article class="panel desk"><div class="between"><div class="row">${badge(c.p)}<h2>${val(c.s)?esc(c.s):'待分配台号'}</h2></div>${c.fields.length?'<button class="access" data-account="'+list.indexOf(c)+'">'+(c.shared?'平台登录':'登录资料')+'</button>':'<small>未关联账号</small>'}</div>
-   <div class="caption">${c.archive?'历史用途 · 当前待确认':!val(c.s)?'未指定台号':lines.length?'适合跑':'用途待确认'}<small>${esc(date||'日期未注明')}</small></div>
-   ${lines.map(r=>`<button class="work" data-job="${jobs.push(r)-1}"><span class="between"><strong>${esc(r[2])}</strong><span class="${val(r[3])?(r[3].length>8?'price multi':'price'):'muted'}">${c.archive?'历史 ':''}${val(r[3])?esc(r[3]):'未报价'}</span></span>${tags(r)}<span class="terms">${val(r[5])?'<span>'+esc(r[5])+'</span>':''}${val(r[4])?'<em>'+(r[4].startsWith('$')?'日需求 ':'')+esc(r[4])+'</em>':''}${val(r[6])?'<em class="rank">'+esc(r[6])+'</em>':''}</span></button>`).join('')||'<p class="muted">最新表格未指定该台的模型或用途</p>'}</article>`
+   const date=c.date
+   return `<article class="panel desk"><div class="between"><div class="row">${badge(c.p)}<h2>${val(c.s)?esc(c.s):'待分配台号'}</h2></div>${c.fields.length?'<button class="access" data-account="'+list.indexOf(c)+'">'+(c.shared?'平台登录':c.fields.length===1&&c.fields[0][0]==='网址'?'登录网址':'登录资料')+'</button>':'<small>未关联账号</small>'}</div>
+   <div class="caption">${!lines.length?'今日无任务':c.p==='TOSTCO'?(manualTostco?.offline?'离线原报价 · 待同步':manualTostco?'原报价 · 本地表格':'原报价'):!val(c.s)?'未指定台号':'适合跑'}<small>${esc(date||'日期未注明')}</small></div>
+   ${lines.map(r=>`<button class="work" data-job="${jobs.push(r)-1}"><span class="between"><strong>${esc(r[2])}</strong><span class="${val(r[3])?(r[3].length>8?'price multi':'price'):'muted'}">${val(r[3])?esc(r[3]):'未报价'}</span></span>${tags(r)}<span class="terms">${val(r[5])?'<span>'+esc(r[5])+'</span>':''}${val(r[4])?'<em>'+(r[4].startsWith('$')?'日需求 ':'')+esc(r[4])+'</em>':''}${val(r[6])?'<em class="rank">'+esc(r[6])+'</em>':''}</span></button>`).join('')}</article>`
   }).join('')).join('')||'<div class="panel empty">未找到匹配的台子或需求</div>'
-  if(!visible.length&&$('#channel').value==='Claude 官 K'&&!current.some(r=>channel(r)==='Claude 官 K')){
-   const index=data.findIndex(rows=>rows.some(r=>channel(r)==='Claude 官 K'))
-   $('#cards').innerHTML='<div class="panel empty"><h2>暂无明确标注的 Claude 官 K 报价</h2><p class="muted">未注明官方来源的 A 社 Key 归入 Claude / A 社。</p>'+(index>=0?'<button id="oldKey">查看历史官 K 报价</button>':'')+'</div>'
-   if(index>=0)$('#oldKey').onclick=()=>{openPage(1,index);$('[data-type="Claude 官 K"]').click()}
-  }
+  if(!visible.length&&!list.some(c=>!platform||c.p===platform))$('#cards').innerHTML='<div class="panel empty">'+(daily.some(g=>g.date===todayCN()&&g.kind==='raw')?'今日暂无需求':'尚未读取今日需求')+'</div>'
   fitCards.disconnect()
   all('#cards > *').forEach(el=>fitCards.observe(el))
   all('[data-job]').forEach(b=>b.onclick=()=>{const r=jobs[b.dataset.job];show(r,data.findIndex(arr=>arr.includes(r)))})
   all('[data-account]').forEach(b=>b.onclick=()=>accountDialog(list[b.dataset.account]))
  }
- all('.tabs button').forEach((b,j)=>b.onclick=()=>{platform=platforms[j-1]||'';$('#railbox').open=!!platform||!matchMedia('(max-width:700px)').matches;$('#station').value='';rails();draw()})
+ all('.tabs button').forEach((b,j)=>b.onclick=()=>{platform=platforms[j-1]||'';updatePlatforms();draw()})
  $('#msort').onclick=()=>{sort=sort===0?1:sort===1?-1:0;$('#msort').textContent='价格 '+(sort===1?'↑':sort?'↓':'↕');draw()}
  $('#reset').onclick=()=>openPage(0)
  all('.filters>*').forEach(x=>x.oninput=draw)
- $('#station').oninput=draw
- bindFacets(draw);rails();draw()
+ bindFacets(draw);updatePlatforms();draw()
+}
+function luoAccounts(){
+ return ['平台账号','1号台','2号台','3号台'].map((s,i)=>({
+  label:i?s:'总账号',fields:accounts.find(a=>a.p==='罗总'&&a.s===s)?.fields||[]
+ }))
+}
+function luoDialog(){
+ const cols=luoAccounts()
+ $('#tag').textContent='罗总 · 登录资料'
+ $('#detail').innerHTML='<div class="luoGrid">'+cols.map(({label,fields},i)=>
+  '<section><h2>'+label+'</h2>'+fields.map(([k,v],j)=>
+   '<div class="field"><small>'+esc(k)+'</small><div class="luoValue">'+(k==='密码'?'••••••••':esc(v))+'</div>'+
+   (k==='密码'?'<button data-peek="'+i+','+j+'">显示</button>':'')+'<button data-lcopy="'+i+','+j+'">复制</button></div>'
+  ).join('')+(fields.length?'<button class="primary" data-lcopy="'+i+'">复制'+label+'资料</button>':'暂未同步')+'</section>'
+ ).join('')+'</div><textarea hidden readonly aria-label="手动复制"></textarea>'
+ all('[data-peek]').forEach(b=>b.onclick=()=>{
+  const [i,j]=b.dataset.peek.split(','),hide=b.textContent==='隐藏'
+  b.previousElementSibling.textContent=hide?'••••••••':cols[i].fields[j][1]
+  b.textContent=hide?'显示':'隐藏'
+ })
+ all('[data-lcopy]').forEach(b=>b.onclick=async()=>{
+  const [i,j]=b.dataset.lcopy.split(','),fields=cols[i].fields
+  const value=j===undefined?fields.map(f=>f.join('：')).join('\n'):fields[j][1]
+  try{await navigator.clipboard.writeText(value);b.textContent='已复制'}
+  catch{const t=$('#detail textarea');if(t&&b.isConnected){t.hidden=false;t.value=value;t.select()}}
+ })
+ $('dialog').showModal()
 }
 function accountDialog(c){
+ if(c.p==='罗总')return luoDialog()
  $('#tag').textContent=c.p+' · '+(c.shared?'平台账号':c.s)
  $('#detail').innerHTML='<h2>登录资料</h2>'+c.fields.map(([k,v],i)=>'<div class="field"><small>'+esc(k)+'</small><div class="between"><span>'+(k==='密码'?'••••••••':esc(v))+'</span>'+(k==='密码'?'<button id="reveal">显示</button>':'')+'<button data-field="'+i+'">复制</button></div></div>').join('')+'<button id="bundle" class="primary">复制整组登录资料</button><textarea hidden readonly aria-label="手动复制"></textarea>'
  if($('#reveal'))$('#reveal').onclick=e=>{const b=e.target,hide=b.textContent==='隐藏';b.previousElementSibling.textContent=hide?'••••••••':c.fields.find(f=>f[0]==='密码')[1];b.textContent=hide?'显示':'隐藏'}
